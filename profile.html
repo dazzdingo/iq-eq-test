@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your profile</title>
+<meta name="description" content="All your results in one place, with your plan and your notes.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<div id="app"></div>
+<div id="site-foot"></div>
+<script src="assets/site.js"></script>
+<script>
+Site.header('profile');
+const { TESTS, summary, store, plan, esc, day, $ } = Site;
+const NOTES = 'iqeq.notes';
+const PROMPTS = [
+  ['proud', 'When did I last feel proud of myself, and what was I doing?'],
+  ['pattern', 'Which result surprised me, and what would a close friend say about it?'],
+  ['change', 'If one thing were better a month from now, what should it be?'],
+];
+const all = Object.fromEntries(TESTS.map((t) => [t.key, summary(t.key)])), done = TESTS.filter((t) => all[t.key]);
+const score = (key, name) => (all[key] && all[key].scores ? all[key].scores[name] : undefined);
+
+// Things that only show when two results are read together.
+function insights() {
+  const list = [], add = (title, text) => list.push([title, text]);
+  const calm = score('personality', 'AT'), dwell = score('stress', 'dwell'), worry = score('relationships', 'anxiety'), distance = score('relationships', 'avoidance');
+  const reach = score('stress', 'reach'), out = score('personality', 'EI'), self = score('eq', 'self'), others = score('eq', 'others'), rest = score('stress', 'rest'), feel = score('personality', 'TF'), plans = score('personality', 'JP'), avoid = score('stress', 'avoid');
+  const code = score('interests', 'code'), gaps = score('values', 'gaps') || [], top = score('values', 'top') || [], iq = score('iq', 'iq'), eq = score('eq', 'eq');
+  if (calm < 45 && dwell >= 50) add('You are hard on yourself', 'Your personality result and your stress habits both show that you replay things. Writing a worry down, with one next action, is likely to help you more than most other habits.');
+  if (self >= 75 && dwell >= 60) add('You know what helps, but don’t always do it', 'You chose good answers for managing your own feelings on the EQ test, yet under stress you often dwell. Pick one answer you already believe in and practice it on small problems first.');
+  if (reach < 45 && distance > 3.4) add('You carry a lot alone', 'You keep some distance in relationships and rarely reach out under stress. Start by asking for help with something small.');
+  if (out < 45 && rest < 45) add('You need more quiet time than you get', 'You recharge alone, but recharging is one of your weaker stress habits. Protect a short time for yourself every day.');
+  if (feel < 45 && worry > 4) add('You care deeply, and it costs you', 'You put people first and also worry about losing them. Practice saying what you need, not only giving.');
+  if (others >= 75 && top.includes('Care')) add('Supporting people is a real strength', 'Care is one of your top values, and you did well at handling other people’s emotions. Look for more chances to use it.');
+  if (plans < 45 && avoid >= 50) add('Starting is the hard part', 'You like to keep things open, and you put things off under stress. Ten minutes on the first step is a better goal than finishing.');
+  if (plans > 60 && gaps.some((g) => ['Joy', 'Adventure'].includes(g))) add('Plan your fun as well', `You plan well, but ${gaps.filter((g) => ['Joy', 'Adventure'].includes(g)).join(' and ').toLowerCase()} gets too little room. Put it in the calendar like any other task.`);
+  if (code && 'AS'.includes(code[0]) && gaps.includes('Success')) add('Success may need your own definition', 'Your main interest is creative or helping work, and success is a value with too little room. Decide what doing well means to you, apart from titles and pay.');
+  if (iq && eq && Math.abs(iq - eq) >= 15) add(iq > eq ? 'Your reasoning is ahead of your emotional skills' : 'Your emotional skills are ahead', iq > eq ? 'Your IQ estimate is clearly higher than your EQ estimate. Emotional skills respond well to practice, so this is a good area to work on.' : 'Your EQ estimate is clearly higher than your IQ estimate. You can lean on people skills when a problem needs more than logic.');
+  return list;
+}
+function planHTML() {
+  const p = plan.all();
+  return p.length ? `<ul class="plan">${p.map((s) => `<li><label><input type="checkbox" data-id="${esc(s.id)}"${s.done ? ' checked' : ''}><span>${esc(s.text)}</span></label><button data-del="${esc(s.id)}" aria-label="Remove: ${esc(s.text)}">Remove</button></li>`).join('')}</ul>`
+    : `<p class="lead">Your plan is empty. ${done.length ? 'Add a step from the suggestions below.' : 'Take a test, then add a step from your results.'}</p>`;
+}
+const ideas = done.flatMap((t) => (all[t.key].steps || []).slice(0, 1).map((s) => [s, t.name])).filter(([s]) => !plan.has(s));
+const see = insights();
+$('app').innerHTML = `<main>
+  <section class="hero on-blue pad"><div class="wrap"><div><h1>Your profile</h1><p class="big words">${done.length ? 'What you know so far' : 'Nothing here yet'}</p><p class="say">${done.length} of ${TESTS.length} tests done.</p>${done.length < TESTS.length ? `<p class="note">Next, try <a href="${TESTS.find((t) => !all[t.key]).href}">${TESTS.find((t) => !all[t.key]).name}</a>. Each test adds to the picture, and some patterns only show up when you compare results.</p>` : ''}</div>
+    <div class="emblem">${Site.art(TESTS.concat([0, 0]).map((t, i) => (i < 7 ? (all[t.key] ? Site.pattern(31, 9)[i] : [0, 4, 2]) : [0, 4, 2])), 3)}</div></div></section>
+  ${see.length ? `<section class="sec pad"><div class="wrap"><h2>What stands out across your tests</h2><p class="lead">These come from reading two results together. Take them as ideas to test, not as facts.</p><div class="grid two">${see.map(([h, p]) => `<div class="card"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>` : ''}
+  <section class="sec pad"><div class="wrap"><h2>Your plan</h2><div id="plan">${planHTML()}</div>${ideas.length ? `<h3 style="margin-top:36px">Suggestions from your results</h3>${ideas.map(([s, n]) => Site.stepsHTML([s], n)).join('')}` : ''}</div></section>
+  <section class="sec pad"><div class="wrap"><h2>Your results</h2><ul class="got-list">${TESTS.map((t) => { const s = all[t.key]; return `<li><a href="${t.href}${s && t.key !== 'iq' ? '#result' : ''}"><small>${t.name}</small><strong>${s ? esc(s.headline) : 'Not taken yet'}</strong><span>${s ? esc(s.line) : `${t.text} ${t.time}.`}</span>${s && s.t ? `<em>${day(s.t)}</em>` : ''}</a></li>`; }).join('')}</ul></div></section>
+  <section class="sec pad"><div class="wrap"><h2>Your notes</h2><p class="lead">Tests give you hints. Your own words make them useful. Notes are saved in this browser as you type.</p><div class="notes">${PROMPTS.map(([k, q]) => `<div><label for="n-${k}">${q}</label><textarea id="n-${k}" data-note="${k}" rows="3"></textarea></div>`).join('')}</div>
+    <div class="row no-print" style="margin-top:28px"><button class="alt" id="print">Print or save as PDF</button><button class="alt" id="erase">Erase my test data</button></div></div></section></main>
+  <dialog id="sure" aria-labelledby="sure-h"><h2 id="sure-h">Erase your test data?</h2><p>This deletes your test results, plan and notes from this browser. It can’t be undone. IQ results, daily practice and games are kept.</p><div class="row"><button class="go" id="no">Keep my data</button><button class="alt" id="yes">Erase</button></div></dialog>`;
+const notes = store.get(NOTES) || {};
+document.querySelectorAll('[data-note]').forEach((el) => {
+  el.value = notes[el.dataset.note] || '';
+  el.oninput = () => { notes[el.dataset.note] = el.value; store.set(NOTES, notes); };
+});
+const redraw = () => { $('plan').innerHTML = planHTML(); };
+document.addEventListener('planchange', redraw);
+$('plan').onchange = (e) => { plan.save(plan.all().map((s) => (s.id === e.target.dataset.id ? { ...s, done: e.target.checked } : s))); };
+$('plan').onclick = (e) => {
+  const id = e.target.dataset.del;
+  if (!id) return;
+  const gone = plan.all().find((s) => s.id === id);
+  plan.save(plan.all().filter((s) => s.id !== id)); redraw();
+  document.querySelectorAll('[data-step]').forEach((b) => { if (gone && b.dataset.step === gone.text) { b.setAttribute('aria-pressed', false); b.textContent = 'Add to my plan'; } });
+};
+$('print').onclick = () => print();
+$('erase').onclick = () => $('sure').showModal();
+$('no').onclick = () => $('sure').close();
+$('yes').onclick = () => {
+  for (const t of TESTS) if (t.key !== 'iq') for (const kind of ['run', 'last', 'summary', 'history']) store.del(`iqeq.${kind}.${t.key}`);
+  store.del('iqeq.plan'); store.del(NOTES); location.reload();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work interests test</title>
+<meta name="description" content="Find your three strongest work interests and jobs that use them.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<div id="app"></div>
+<div id="site-foot"></div>
+<script src="assets/site.js"></script>
+<script src="assets/data/interests.js"></script>
+<script src="assets/quiz.js"></script>
+<script>
+Site.header();
+const LIKE = ['Dislike a lot', 'Dislike', 'Not sure', 'Like', 'Like a lot'];
+const T = Interests.TYPES;
+function results(run) {
+  const r = Interests.score(run.ans), [a, b, c] = r.list, scores = Object.fromEntries(r.list.map((t) => [t.letter, t.pct]));
+  return {
+    label: 'Your work interests', big: r.code, say: `${a.name}, then ${b.name.toLowerCase()} and ${c.name.toLowerCase()}.`,
+    note: r.flat ? 'Your six scores are very close, so the order says little. You may have wide interests, or you may need to try more things first.' : 'The first letter counts most. A job that fits your first two letters is more likely to hold your interest.',
+    sections: [
+      `<h2>What draws you in</h2><p class="lead">These are your three strongest interests, with jobs that use them a lot. Look for jobs that appear to mix two of them.</p><div class="grid">${[a, b, c].map((t) => Quiz.card(`${t.letter}, ${t.name}`, `<p>${T[t.letter].about}</p><p><b>For example:</b> ${T[t.letter].jobs.join(', ').toLowerCase()}.</p>`)).join('')}</div>`,
+      `<h2>All six interests</h2><p class="lead">A low bar isn’t a weakness. It shows work that would probably drain you if you did it all day.</p>${Quiz.bars(r.list.map((t) => ({ name: `${t.letter}, ${t.name}`, pct: t.pct, value: `${t.pct}%`, note: T[t.letter].about })))}`,
+      '<h2>Questions to think about</h2><p class="lead">Write your answers on your profile page if you want to keep them.</p><div class="grid">' + [
+        ['Your work today', `How much of your week uses ${a.name.toLowerCase()} or ${b.name.toLowerCase()}? What would add one more hour of it?`],
+        ['Your free time', 'Is an interest that is missing at work alive somewhere else in your life?'],
+        ['People to ask', 'Who do you know with a job like the ones above? What do they like least about it?'],
+      ].map(([h, p]) => Quiz.card(h, `<p>${p}</p>`)).join('') + '</div>',
+    ],
+    steps: Interests.steps(r),
+    about: `<p>This test uses the six interest types of the psychologist John Holland: realistic, investigative, artistic, social, enterprising and conventional (RIASEC). The free O*NET Interest Profiler from the US Department of Labor uses the same types. The activities here are original.</p>
+      <p>Each type has six activities. Your answers are added up, and the three highest types form your code. The test measures what you like, not what you are good at or what a job pays. Compare it with your skills before you make a big decision.</p>
+      <p>Based on: ${Quiz.link('O*NET Interest Profiler manual', 'https://www.onetcenter.org/reports/IP_Manual.html')}. You can look up jobs by interest on ${Quiz.link('O*NET OnLine', 'https://www.onetonline.org/explore/interests')}.</p>`,
+    summary: { headline: `${r.code}: ${[a, b, c].map((t) => t.name.toLowerCase()).join(', ')}`, line: T[a.letter].about, scores: { code: r.code, ...scores } },
+    copy: `Work interests ${r.code}\n${r.list.map((t) => `${t.name}: ${t.pct}%`).join('\n')}`,
+  };
+}
+Quiz.mount({
+  key: 'interests', name: 'Work interests', seed: 41, heading: 'Find work that suits you',
+  intro: 'Rate 36 activities by how much you would enjoy them. You get your three strongest interests and jobs that use them.',
+  facts: 'About 5 minutes. Don’t think about pay, training or whether you would be good at it. Only ask if you would like doing it.',
+  questions: () => Interests.ITEMS.map((q) => ({ type: 'scale', part: 'How much would you like doing this?', text: q.text, labels: LIKE })),
+  results,
+});
+</script>
+</body>
+</html>

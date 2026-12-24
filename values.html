@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Values test</title>
+<meta name="description" content="Find out what matters most to you and which values get too little room in your life.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<div id="app"></div>
+<div id="site-foot"></div>
+<script src="assets/site.js"></script>
+<script src="assets/data/values.js"></script>
+<script src="assets/quiz.js"></script>
+<script>
+Site.header();
+const LIKE = ['Not like me at all', 'Not like me', 'A little like me', 'Somewhat like me', 'Like me', 'Very much like me'];
+const ROOM = ['No room at all', 'Very little', 'A little', 'Some', 'A lot', 'As much as I want'];
+const V = Values.VALUES;
+function results(run) {
+  const r = Values.score(run.ans), top = r.top.map((v) => v.name), low = r.list.slice(-2).map((v) => v.name.toLowerCase());
+  const pct = (x) => (x - 1) * 20;
+  return {
+    label: 'What matters most to you', big: top[0], words: true, say: `Followed by ${top[1].toLowerCase()} and ${top[2].toLowerCase()}.`,
+    note: `Compared with the rest, ${low[0]} and ${low[1]} matter least to you right now. That isn’t good or bad. It shows what you would choose when you can’t have everything.`,
+    sections: [
+      `<h2>Your three guiding values</h2><p class="lead">When a decision is hard, ask which option fits these better.</p><div class="grid">${r.top.map((v) => Quiz.card(v.name, `<p>${V[v.key][1]}.</p><p><b>Ask yourself:</b> when did I last act on this, and how did it feel?</p>`)).join('')}</div>`,
+      `<h2>${r.gaps.length ? 'Where your life and your values drift apart' : 'Your life matches your values well'}</h2><p class="lead">${r.gaps.length ? 'These are high on your list but got less room in the past month. Closing one of these gaps is often the most useful thing to work on.' : 'The things that matter most to you are also getting room in your life. The steps below help you keep it that way.'}</p>${r.gaps.length ? Quiz.bars(r.gaps.flatMap((v) => [{ name: v.name, pct: pct(v.matters), value: v.matters.toFixed(1), note: 'How much it matters to you, out of 6' }, { name: `${v.name}, lately`, pct: pct(v.lived), value: v.lived.toFixed(1), tone: 'warm', note: 'How much room it had in the past month, out of 6' }])) : ''}`,
+      `<h2>All ten values, in your order</h2><p class="lead">The bar shows how much each value matters to you. The thin line shows how much room it had in the past month.</p>${Quiz.bars(r.list.map((v) => ({ name: v.name, pct: pct(v.matters), typical: pct(v.lived), value: v.matters.toFixed(1), note: V[v.key][1] })))}`,
+    ],
+    steps: Values.steps(r),
+    about: `<p>This test uses the ten basic human values described by the psychologist Shalom Schwartz, which have been studied in many countries. The names here are simplified and the statements are original.</p>
+      <p>Some people rate everything high and others rate everything low. So each value is compared with your own average, as Schwartz recommends. What counts is the order, not the size of the numbers. The questions about the past month were added for this test, to show where you may want to change something.</p>
+      <p>With two statements for each value, neighbors in the list can swap places when you take it again.</p>
+      <p>Based on: ${Quiz.link('coding instructions for Schwartz’s values survey', 'https://cris.huji.ac.il/en/publications/coding-and-analyzing-pvq-rr-data-instructions-for-the-revised-por/')}, ${Quiz.link('short measures of values', 'https://gosling.psy.utexas.edu/two-short-measures-of-values-tivi-and-twivi/')}.</p>`,
+    summary: { headline: top.join(', '), line: r.gaps.length ? `${r.gaps.map((v) => v.name).join(' and ')} could use more room in your life.` : 'Your life leaves room for what matters to you.', scores: { top, gaps: r.gaps.map((v) => v.name) } },
+    copy: `My values, in order: ${r.list.map((v) => v.name).join(', ')}`,
+  };
+}
+Quiz.mount({
+  key: 'values', name: 'Values', seed: 37, heading: 'Find what matters most to you',
+  intro: 'You see your ten values in order. Then you see which ones get too little room in your life right now, and that is often the best place to start a change.',
+  facts: '30 questions, about 4 minutes. Try not to rate everything high. The differences are what tell you something.',
+  questions: () => Values.ITEMS.map((q) => (q.part === 'matters'
+    ? { type: 'scale', part: 'How much is this like you?', text: q.text, labels: LIKE }
+    : { type: 'scale', part: 'The past month', lead: 'How much room did this have in your life in the past month?', text: q.text, labels: ROOM })),
+  results,
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress habits test</title>
+<meta name="description" content="See which of your stress habits help and which ones drain you.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<div id="app"></div>
+<div id="site-foot"></div>
+<script src="assets/site.js"></script>
+<script src="assets/data/stress.js"></script>
+<script src="assets/quiz.js"></script>
+<script>
+Site.header();
+const OFTEN = ['Almost never', 'Rarely', 'Sometimes', 'Often', 'Almost always'];
+const H = Stress.HABITS;
+function results(run) {
+  const r = Stress.score(run.ans), d = r.drain[0], heavy = d.pct >= 50;
+  const row = (h) => ({ name: h.name, pct: h.pct, value: `${h.pct}%`, note: H[h.key].about, tone: h.good ? '' : 'warm' });
+  return {
+    label: 'What you do under pressure', big: r.best.name, words: true, say: `This is your strongest helpful habit. ${heavy ? `${d.name} is the one that drains you most.` : 'The draining habits play a small part.'}`,
+    note: `The habit with the most room to grow is ${r.weakest.name.toLowerCase()}.`,
+    sections: [
+      `<h2>Habits that help</h2><p class="lead">Different problems need different habits. Action helps when you can change something, and perspective helps when you can’t. Having several to choose from is better than being perfect at one.</p>${Quiz.bars(r.good.map(row))}`,
+      `<h2>Habits that drain</h2><p class="lead">Everybody uses these sometimes, and they can bring short relief. When they are your main answer to stress, the problem usually stays or grows.</p>${Quiz.bars(r.drain.map(row))}`,
+    ],
+    steps: Stress.steps(r),
+    about: `<p>Research on coping usually separates habits that deal with the problem, habits that deal with the feeling, and habits that avoid both. The first kind, along with acceptance and support, is linked to feeling better over time. Avoiding and self-blame are linked to feeling worse.</p>
+      <p>Each habit here is the average of four original statements, turned into a percentage of the scale. There is no comparison with other people. Compare your own habits with each other, and with your next attempt.</p>
+      <p>If stress, worry or a low mood has made daily life hard for two weeks or more, talk to a doctor or counselor. That is a normal thing to do, and it works better than waiting.</p>
+      <p>Based on: ${Quiz.link('the Brief COPE and its three coping styles', 'https://novopsych.com/assessments/brief-cope/')}.</p>`,
+    summary: { headline: `${r.best.name} helps you most`, line: `${r.weakest.name} has the most room to grow${heavy ? `, and ${d.name.toLowerCase()} drains you most` : ''}.`, scores: Object.fromEntries(r.list.map((h) => [h.key, h.pct])) },
+    copy: `Stress habits\n${r.list.map((h) => `${h.name}: ${h.pct}%`).join('\n')}`,
+  };
+}
+Quiz.mount({
+  key: 'stress', name: 'Stress habits', seed: 67, heading: 'Know your stress habits',
+  intro: 'When things get hard, what do you usually do? You see which habits help you, which ones drain you, and one small change to try.',
+  facts: '24 statements, about 3 minutes. Think of the last few stressful weeks.',
+  questions: () => Stress.ITEMS.map((q) => ({ type: 'scale', part: 'When I’m under stress', text: q.text, labels: OFTEN })),
+  results,
+});
+</script>
+</body>
+</html>

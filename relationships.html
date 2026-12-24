@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closeness test</title>
+<meta name="description" content="See how comfortable you are with closeness and how much you worry about it.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<div id="app"></div>
+<div id="site-foot"></div>
+<script src="assets/site.js"></script>
+<script src="assets/data/relationships.js"></script>
+<script src="assets/quiz.js"></script>
+<script>
+Site.header();
+const AGREE = ['Strongly disagree', 'Disagree', 'Slightly disagree', 'Neutral', 'Slightly agree', 'Agree', 'Strongly agree'];
+const TY = Relationships.TYPICAL;
+const pct = (x) => ((x - 1) / 6) * 100;
+function results(run) {
+  const r = Relationships.score(run.ans), [name, text] = Relationships.STYLES[r.style];
+  const x = 40 + pct(r.avoidance) * 3.2, y = 360 - pct(r.anxiety) * 3.2, mx = 40 + pct(TY.avoidance.mean) * 3.2, my = 360 - pct(TY.anxiety.mean) * 3.2;
+  const words = (v, t) => (v < t.mean - 0.4 ? 'Lower than typical' : v > t.mean + 0.4 ? 'Higher than typical' : 'About typical');
+  const label = (tx, ty, t) => `<text x="${tx}" y="${ty}" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">${t}</text>`;
+  const map = `<svg viewBox="0 0 400 404" role="img" aria-label="Map with worry ${r.anxiety.toFixed(1)} and distance ${r.avoidance.toFixed(1)}, both from 1 to 7" style="width:100%;max-width:460px">
+    <rect x="40" y="40" width="320" height="320" rx="14" fill="var(--field)"/><path d="M${mx} 40V360M40 ${my}H360" stroke="var(--line)" stroke-width="2"/>
+    ${label((40 + mx) / 2, 64, 'Watchful')}${label((mx + 360) / 2, 64, 'Careful')}${label((40 + mx) / 2, 348, 'Steady')}${label((mx + 360) / 2, 348, 'Independent')}
+    <text x="200" y="388" text-anchor="middle" font-size="15" fill="currentColor">More distance</text><text x="24" y="200" text-anchor="middle" font-size="15" fill="currentColor" transform="rotate(-90 24 200)">More worry</text>
+    <circle cx="${x}" cy="${y}" r="13" fill="#f2c14e" stroke="var(--ink)" stroke-width="3"/></svg>`;
+  return {
+    label: 'How you connect with people', big: name, words: true, say: text,
+    note: r.near ? 'You are close to the line on at least one side, so read the neighboring description too.' : '',
+    sections: [
+      `<div class="grid two" style="align-items:center;margin-top:0"><div><h2>Your place on the map</h2><p class="lead">There are no fixed groups, only positions. The lines cross at the average from a similar published test.</p>${Quiz.bars([
+        { name: 'Worry', pct: pct(r.anxiety), typical: pct(TY.anxiety.mean), value: r.anxiety.toFixed(1), note: `${words(r.anxiety, TY.anxiety)}. How much you fear losing people.` },
+        { name: 'Distance', pct: pct(r.avoidance), typical: pct(TY.avoidance.mean), value: r.avoidance.toFixed(1), note: `${words(r.avoidance, TY.avoidance)}. How much you hold back from closeness.` }])}</div><div>${map}</div></div>`,
+      `<h2>The four corners</h2><p class="lead">People move on this map. Good relationships, and practice, can bring both numbers down.</p><div class="grid two">${Object.entries(Relationships.STYLES).map(([k, s]) => Quiz.card(s[0] + (k === r.style ? ' (nearest to you)' : ''), `<p>${s[1]}</p>`)).join('')}</div>`,
+    ],
+    steps: Relationships.steps(r),
+    about: `<p>Research on adult attachment uses two scales: worry about losing people (called anxiety) and discomfort with closeness (called avoidance). Each of yours is the average of eight statements on a scale from 1 to 7, and half of the statements count in reverse.</p>
+      <p>The typical values, 3.6 for worry and 2.9 for distance, come from more than 17,000 people who took a published questionnaire with other questions, so they are only a rough guide. Researchers advise against sorting people into fixed types, and that is why you see a map.</p>
+      <p>If relationships are causing you a lot of pain, a counselor can help more than any test.</p>
+      <p>Based on: ${Quiz.link('the ECR-R questionnaire by Fraley and others', 'https://labs.psychology.illinois.edu/~rcfraley/measures/ecrr.htm')}.</p>`,
+    summary: { headline: name, line: text, scores: { style: r.style, anxiety: +r.anxiety.toFixed(2), avoidance: +r.avoidance.toFixed(2) } },
+    copy: `Closeness: ${name}\nWorry ${r.anxiety.toFixed(1)} of 7, distance ${r.avoidance.toFixed(1)} of 7`,
+  };
+}
+Quiz.mount({
+  key: 'relationships', name: 'Closeness', seed: 53, heading: 'See how you connect with people',
+  intro: 'How comfortable are you with closeness, and how much do you worry about losing it? You see your place on a map and what can help.',
+  facts: '16 statements, about 3 minutes. Think of the people closest to you: a partner, family or good friends.',
+  questions: () => Relationships.ITEMS.map((q) => ({ type: 'scale', part: 'How much do you agree?', text: q.text, labels: AGREE })),
+  results,
+});
+</script>
+</body>
+</html>

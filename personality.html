@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personality type test</title>
+<meta name="description" content="Find your type among 16, such as INFJ-T, with a clear picture of how strong each preference is.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<div id="app"></div>
+<div id="site-foot"></div>
+<script src="assets/site.js"></script>
+<script src="assets/data/personality.js"></script>
+<script src="assets/quiz.js"></script>
+<script>
+Site.header();
+const AGREE = ['Strongly disagree', 'Disagree', 'Slightly disagree', 'Neutral', 'Slightly agree', 'Agree', 'Strongly agree'];
+// One tile for each letter, so every type gets its own picture.
+const TILES = {
+  E: [1, 0, 5], I: [0, 1, 2], S: [3, 0, 4], N: [3, 0, 6, 1], T: [5, 2, 3], F: [5, 2, 1],
+  J: [2, 4, 4, 1], P: [2, 4, 0, 2], A: [4, 1, 3, 2], Tu: [4, 1, 6, 3],
+};
+const emblem = (r) => {
+  const t = [...r.type].map((c) => TILES[c]), e = TILES[r.ending === 'T' ? 'Tu' : 'A'], turn = ([a, b, c, d = 0], n) => [a, b, c, (d + n) % 4];
+  return Site.art([t[0], t[1], e, e && turn(t[2], 1), turn(e, 2), t[2], turn(e, 1), t[3], turn(t[0], 2)], 3);
+};
+const strength = (s) => (s.close ? 'Close call' : s.pct < 65 ? 'Slight' : s.pct < 80 ? 'Clear' : 'Strong');
+function results(run) {
+  const r = Personality.score(Personality.itemsFor(run.kind), run.ans), [name, line, text, good, watch, work, people] = Personality.TYPES[r.type];
+  const [endName, endText] = Personality.ENDING[r.ending], P = Personality.SCALES;
+  const scales = r.scales.map((s, i) => {
+    const d = P[i], where = 100 - s.toA;
+    return `<li><h3>${d.ask}</h3><div class="names" style="margin-top:8px"><span class="${s.side ? '' : 'on'}">${d.names[0]} (${d.a})</span><span class="${s.side ? 'on' : ''}">${d.names[1]} (${d.b})</span></div>
+      <div class="bar" role="img" aria-label="${s.pct}% ${d.names[s.side]}"><i style="${where >= 50 ? `left:50%;right:auto;width:${where - 50}%` : `left:${where}%;right:auto;width:${50 - where}%`}"></i><s></s><span class="mark" style="left:${Math.min(98, Math.max(2, where))}%"></span></div>
+      <p><b>${s.pct}% ${d.names[s.side]}. ${strength(s)}.</b> ${d.about[s.side]}</p></li>`;
+  }).join('');
+  return {
+    label: 'Your personality type', big: r.code, say: `${name}. ${line}`, art: emblem(r),
+    note: r.alternative ? `One of your letters is a close call, so read ${r.alternative} (${Personality.TYPES[r.alternative][0]}) as well. You may see yourself in both.` : 'None of your four letters was a close call on this attempt.',
+    sections: [
+      `<h2>What ${r.type} is like</h2><p class="lead" style="color:inherit;font-size:20px">${text}</p><div class="grid two">${Quiz.card('Your strengths', Quiz.list(good))}${Quiz.card('What to watch out for', Quiz.list(watch, true))}${Quiz.card('At work, you do well with', `<p>${work}</p>`)}${Quiz.card('With people', `<p>${people}</p>`)}</div>`,
+      `<h2>How strong each letter is</h2><p class="lead">The middle line is the tipping point between two letters. The closer you are to it, the more you use both sides.</p><ul class="poles" style="margin-top:24px">${scales}</ul>`,
+      `<h2>The ending: ${endName} (-${r.ending})</h2><p class="lead">${endText}</p>`,
+    ],
+    steps: Personality.steps(r),
+    about: `<p>Each statement leans toward one of two letters. Half lean each way, so agreeing with everything doesn’t push you to one side. Your answers from 1 to 7 are averaged into a percentage, and the side above 50% gives the letter.</p>
+      <p>The four letters come from the type theory of Jung, Myers and Briggs. The -A or -T ending was made popular by the 16Personalities website. This is an original test, and it isn’t connected to the official MBTI® or to 16Personalities.</p>
+      <p><b>Types are a simple label for a sliding scale.</b> Most people score near the middle on at least one scale, and studies found that 39% to 76% of people get a different type when they retake the official test after about five weeks. The percentages tell you more than the letters. They also line up with four of the five traits that researchers use: E with extraversion, N with openness, F with agreeableness and J with conscientiousness. The ending is close to the fifth, emotional stability.</p>
+      <p>Based on: ${Quiz.link('McCrae and Costa, 1989', 'https://pubmed.ncbi.nlm.nih.gov/2709300/')}, ${Quiz.link('retest and type research', 'https://en.wikipedia.org/wiki/Myers%E2%80%93Briggs_Type_Indicator')}, ${Quiz.link('assertive and turbulent', 'https://www.16personalities.com/articles/identity-assertive-vs-turbulent')}.</p>`,
+    summary: { headline: r.code, line: `${name}. ${line}`, scores: { code: r.code, ...Object.fromEntries(r.scales.map((s) => [s.key, Math.round(s.toA)])) } },
+    copy: `Personality type ${r.code}, ${name}\n${r.scales.map((s, i) => `${P[i].names[s.side]}: ${s.pct}%`).join('\n')}`,
+  };
+}
+Quiz.mount({
+  key: 'personality', name: 'Personality type', seed: 23, heading: 'Find your personality type',
+  intro: 'Which of the 16 types are you, and are you assertive (-A) or turbulent (-T)? You get your code, such as INFJ-T, and see how strong each letter is.',
+  kinds: [
+    { value: 'full', title: 'Full test', text: 'About 8 minutes. 60 statements. Steadier letters.' },
+    { value: 'quick', title: 'Quick test', text: 'About 4 minutes. 30 statements. A first look.' },
+  ],
+  facts: 'Answer as you usually are, not as you would like to be. Your first reaction is best.',
+  questions: (run) => Personality.itemsFor(run.kind).map((q) => ({ type: 'scale', part: 'How much do you agree?', text: q.text, labels: AGREE })),
+  results,
+});
+</script>
+</body>
+</html>

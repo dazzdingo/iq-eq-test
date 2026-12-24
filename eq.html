@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EQ test</title>
+<meta name="description" content="An EQ test with faces, situations and a self-rating.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="site-head"></div>
+<div id="app"></div>
+<div id="site-foot"></div>
+<script src="assets/site.js"></script>
+<script src="assets/faces.js"></script>
+<script src="assets/data/eq.js"></script>
+<script src="assets/quiz.js"></script>
+<script>
+Site.header();
+const RATE = ['Not like me', 'A little like me', 'Partly like me', 'Mostly like me', 'Very like me'];
+const { AREAS } = EQ, KEYS = Object.keys(AREAS);
+const eqItems = (run) => EQ.itemsFor(run.kind);
+// Options are shuffled the same way every time this run is opened.
+function questions(run) {
+  const r = Site.random(run.seed);
+  const list = eqItems(run).map((q) => {
+    const order = q.options.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    return { type: 'choice', part: AREAS[q.area].name, text: q.q, story: q.story, figure: q.face && Faces.draw(q.face), options: q.options, order };
+  });
+  if (run.kind === 'full') EQ.SELF.forEach((s) => list.push({ type: 'scale', part: 'How you see yourself', text: s.text, labels: RATE }));
+  return list;
+}
+function results(run) {
+  const items = eqItems(run), answers = {};
+  items.forEach((q, i) => { answers[q.id] = run.ans[i]; });
+  const s = EQ.score(items, answers), full = run.kind === 'full', self = full ? EQ.selfScore(run.ans.slice(items.length)) : null;
+  const band = s.eq >= 130 ? 'Exceptional' : s.eq >= 120 ? 'Well above average' : s.eq >= 110 ? 'Above average' : s.eq >= 90 ? 'Around average' : s.eq >= 80 ? 'Below average' : 'Well below average';
+  const order = [...KEYS].sort((a, b) => (s.areas[a].pct - s.areas[a].typical) - (s.areas[b].pct - s.areas[b].typical));
+  const low = order[0], high = order[3], steps = [EQ.STEPS[low][0], EQ.STEPS[low][1], EQ.STEPS[order[1]][0]];
+  const sections = [`<h2>Your strongest area is ${AREAS[high].name.toLowerCase()}</h2><p class="lead">Each bar shows how much of the available credit you earned. The thin line is what an average adult is expected to earn. The most room to grow is in ${AREAS[low].name.toLowerCase()}.</p>
+    ${Quiz.bars(KEYS.map((k) => ({ name: AREAS[k].name, pct: s.areas[k].pct, value: s.areas[k].pct + '%', typical: s.areas[k].typical, note: `${AREAS[k].short}. ${s.areas[k].n} questions, so treat a small difference as chance.` })))}`];
+  if (self) {
+    const hi = KEYS.reduce((a, k) => (self.areas[k] > self.areas[a] ? k : a)), lo = KEYS.reduce((a, k) => (self.areas[k] < self.areas[a] ? k : a));
+    const gap = s.eq >= 110 && self.all < 3.4 ? 'Your answers were stronger than your own rating. You may be better at this than you think.'
+      : s.eq < 95 && self.all >= 3.8 ? 'You rate yourself higher than your answers suggest. Asking someone who knows you well could be useful.'
+        : 'Your own rating and your answers tell a similar story.';
+    sections.push(`<h2>How you see yourself: ${self.all.toFixed(1)} out of 5</h2><p class="lead">${gap} This rating isn’t part of your EQ score, because tests with right answers and self-ratings measure different things. On a widely used self-rating, the average is about 4 out of 5.</p>
+      ${Quiz.bars(KEYS.map((k) => ({ name: AREAS[k].name, pct: (self.areas[k] - 1) * 25, value: self.areas[k].toFixed(1), tone: 'gold' })))}
+      <p class="lead" style="margin-top:20px">You feel most sure about ${AREAS[hi].name.toLowerCase()}${hi === lo ? '.' : ` and least sure about ${AREAS[lo].name.toLowerCase()}.`}</p>`);
+  }
+  sections.push(`<h2>Every answer explained</h2><p class="lead">Select a question to see the best answer and why. This is where most of the learning is.</p><div class="review">${items.map((q, i) => {
+    const mine = run.ans[i], got = EQ.credit(q, mine);
+    return `<details><summary><b class="num">${i + 1}</b><span>${Site.esc(q.story || 'Reading a face')}</span><strong>${got === 1 ? 'Best answer' : got > 0 ? `${Math.round(got * 100)}% credit` : 'No credit'}</strong></summary><div class="in">${q.face ? Faces.draw(q.face) : ''}<p><b>${Site.esc(q.q)}</b></p><ul>${q.options.map(([t, c], o) => `<li class="${c === 1 ? 'best' : ''}"><span>${Site.esc(t)}</span><em>${[o === mine ? 'Yours' : '', c === 1 ? 'Best' : q.graded ? Math.round(c * 100) + '%' : ''].filter(Boolean).join(', ')}</em></li>`).join('')}</ul><p class="why">${Site.esc(q.why)}</p></div></details>`;
+  }).join('')}</div>`);
+  const pcts = Object.fromEntries(KEYS.map((k) => [k, s.areas[k].pct]));
+  return {
+    label: full ? 'Your estimated EQ' : 'Your estimated EQ, quick test', big: s.eq, say: `${band}. Strongest in ${AREAS[high].name.toLowerCase()}.`,
+    note: `There is about an 80% chance that a retest would land between ${s.lo} and ${s.hi}. The scale works like IQ: 100 is average, and about two thirds of people fall between 85 and 115.`,
+    chart: `<div class="wrap"><canvas class="bell" id="bell" role="img" aria-label="Bell curve of EQ scores with yours marked at ${s.eq}" style="margin-top:20px"></canvas></div>`,
+    sections, steps,
+    about: `<p>EQ is measured in two ways. Ability tests such as the MSCEIT have better and worse answers, decided by emotion experts or by what most people agree on. Self-rating tests add up how strongly you agree with statements about yourself. Professional versions of both are put on a scale where 100 is average.</p>
+      <p>Your score here uses the ability method. Questions about faces and causes have one right answer, based on research into facial expressions and on what triggers each emotion. Questions about managing emotions give part credit, because several answers can help. The credit was set for this test from research on what tends to work, not by an expert panel.</p>
+      <p>The average and spread are design estimates. They use the difficulty of each question and the reliability of published tests of this kind (.48 to .67). They haven’t been checked with a large group of real people, so treat the number as a rough guide and the explanations as the useful part.</p>
+      <p>Based on: ${Quiz.link('a review of EQ tests', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6546921/')}, ${Quiz.link('how the MSCEIT is scored', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4046984')}, ${Quiz.link('situational tests of emotion', 'https://core.ac.uk/download/28960887.pdf')}, ${Quiz.link('self-rating averages', 'https://www.millisecond.com/library/v7/sseit/sseit.manual')}.</p>`,
+    summary: { headline: `EQ ${s.eq}`, line: `Strongest in ${AREAS[high].name.toLowerCase()}, with most room to grow in ${AREAS[low].name.toLowerCase()}.`, scores: { eq: s.eq, lo: s.lo, hi: s.hi, ...pcts } },
+    copy: `Estimated EQ ${s.eq} (likely ${s.lo} to ${s.hi})\n${KEYS.map((k) => `${AREAS[k].name}: ${s.areas[k].pct}% (typical ${s.areas[k].typical}%)`).join('\n')}${self ? `\nSelf-rating: ${self.all.toFixed(1)} of 5` : ''}`,
+    after(fresh) {
+      const c = Site.$('bell');
+      Quiz.bell(c, s.eq, fresh);
+      let width = c.clientWidth;
+      new ResizeObserver(() => { if (c.clientWidth && c.clientWidth !== width) { width = c.clientWidth; Quiz.bell(c, s.eq, false); } }).observe(c);
+    },
+  };
+}
+Quiz.mount({
+  key: 'eq', name: 'EQ test', seed: 11, heading: 'Find your EQ',
+  intro: 'Read faces, work out what people feel and choose what would help. At the end you see your estimated EQ, how each area went, and why each answer works.',
+  kinds: [
+    { value: 'full', title: 'Full test', text: 'About 15 minutes. 36 questions, then 16 quick ratings of yourself.' },
+    { value: 'quick', title: 'Quick test', text: 'About 7 minutes. 18 questions. A rougher estimate.' },
+  ],
+  facts: 'For ages 16 and up. There is no time limit. If two answers seem right, pick the one that helps most.',
+  questions, results,
+});
+</script>
+</body>
+</html>
