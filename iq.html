@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>IQ test, full and quick</title>
+<meta name="claude:search" content="An IQ test with two lengths. The full assessment takes about 50 minutes: ten parts covering verbal, visual spatial, reasoning, memory and speed, with age-adjusted scores and a report. The quick test takes about 20 minutes. Both time and mark every question, estimate an IQ on a bell curve made of falling dots and explain each answer. Calm teal and gold geometric tiles. Also known as an intelligence test, brain quiz or cognitive assessment.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--blk:light-dark(#183a42,#4b8c92);--blue:light-dark(#24505a,#1c3d45);--deep:light-dark(#183a42,#142d33);--gold:#f2c14e;--coral:light-dark(#b23c2a,#f0957f);--sky:#c9dcd9;--bg:light-dark(#fbfaf7,#101d20);--ink:light-dark(#14262b,#edf3f2);--soft:light-dark(#45595e,#adc3c3);--field:light-dark(#e4edeb,#1b3035);--line:light-dark(#b4c7c4,#41636a);--mid:light-dark(#86b8b5,#5f9794);--act:light-dark(#24505a,#86b8b5);--disp:Unbounded,"Arial Black",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}[tabindex="-1"]:focus{outline:none}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--disp);font-weight:700;line-height:1.08;text-wrap:balance}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;background:none;border:0;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.go{background:var(--gold);color:#14262b;padding:14px 26px;border-radius:12px;transition:transform .15s}
+.go:hover:not(:disabled){transform:translateY(-2px)}.go:active:not(:disabled){transform:scale(.97)}
+.alt{border:2px solid currentColor;padding:12px 20px;border-radius:12px}
+.pad{padding-inline:max(5vw,16px)}.wrap{max-width:1160px;margin-inline:auto}
+.num{font-variant-numeric:tabular-nums}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#intro{min-height:100%;background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#intro>div:first-child{padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:24px}
+#intro h1{font-size:clamp(32px,4.4vw,52px)}
+#intro p{max-width:44ch}
+#mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:12.5vw;align-content:start;overflow:hidden;contain:size}
+#mosaic button{height:100%;padding:0;border-radius:0;overflow:hidden;min-height:0;position:relative}
+#mosaic svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.6,0,.2,1)}
+#mosaic button:focus-visible{outline-offset:-4px}
+.fld{display:grid;gap:6px;max-width:480px}.fld label{font-weight:600}.fld select{font:500 18px/1.2 Figtree,system-ui,sans-serif;min-height:50px;border-radius:12px;border:2px solid #ffffff66;background:#fff;color:#14262b;padding:0 14px}.fld span{background:#fff;color:#a03322;border-radius:8px;padding:8px 12px;font-size:16px;font-weight:600}#oQuick{display:grid;gap:22px}
+.kinds{display:flex;flex-wrap:wrap;gap:12px 26px;list-style:none;margin:0;padding:0;font-weight:600}
+.kinds li{display:flex;align-items:center;gap:9px}.kinds svg{width:26px;height:26px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px}
+legend{padding:0 0 8px;font-weight:600}
+fieldset label{border:2px solid #ffffff66;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;line-height:1.35}
+fieldset label b{display:block;font-size:17px}
+fieldset label:has(:checked){background:#fff;color:#14262b;border-color:#fff}
+fieldset label:has(:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+fieldset input{position:absolute;opacity:0;pointer-events:none}
+.sw{display:grid;grid-template-columns:52px 1fr;column-gap:14px;max-width:480px;cursor:pointer}.sw input{position:absolute;opacity:0}.sw span{grid-row:1/3;width:52px;height:30px;border-radius:99px;background:#ffffff44;position:relative;margin-top:3px}.sw span::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}.sw :checked+span{background:var(--gold)}.sw :checked+span::after{transform:translateX(22px);background:#14262b}.sw :focus-visible+span{outline:3px solid #fff;outline-offset:3px}.sw small{font-size:15px;color:#e2ecea;line-height:1.4}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.small{font-size:15px;color:#e2ecea}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#fff;text-underline-offset:4px}
+@media(max-width:760px){#intro{grid-template-columns:minmax(0,1fr)}#mosaic{order:-1;grid-template-columns:repeat(6,1fr);grid-auto-rows:16.667vw;aspect-ratio:2/1}#intro>div:first-child{justify-content:start}}
+</style>
+<main id="intro">
+<div>
+<a class="lnk" href="index.html" style="align-self:start">All tests</a>
+<h1>Find your IQ</h1>
+<p>Every question is timed and marked. At the end you see your estimated IQ, your strengths, and how each puzzle works.</p>
+<fieldset><legend>Choose your test</legend>
+<label><input type="radio" name="kind" id="k-full" value="full" checked><b>Full assessment</b>About 50 minutes. Ten parts in five areas, set up like the tests psychologists use. The closest estimate.</label>
+<label><input type="radio" name="kind" id="k-quick" value="quick"><b>Quick test</b>About 20 minutes. Speed, memory and 26 puzzles. A good first look.</label></fieldset>
+<div class="fld"><label for="age">Your age</label><select id="age"></select><span id="ageE" role="alert" hidden>Choose your age group. Your score compares you with people your age.</span></div>
+<fieldset id="oFull"><legend>Is English your strongest language?</legend>
+<label><input type="radio" name="eng" id="e-yes" value="1" checked><b>Yes</b>All ten parts count</label>
+<label><input type="radio" name="eng" id="e-no" value="0"><b>No</b>Your main score leaves out the two word parts</label></fieldset>
+<div id="oQuick" hidden><fieldset><legend>How do you want to take it?</legend>
+<label><input type="radio" name="mode" id="m-test" value="test" checked><b>Test</b>Answers shown at the end</label>
+<label><input type="radio" name="mode" id="m-prac" value="practice"><b>Practice</b>Right or wrong after each one</label></fieldset>
+<label class="sw"><input type="checkbox" id="math" checked><span aria-hidden="true"></span><b>Include number puzzles</b><small>5 of the 26. They ask you to spot a rule with small numbers. Turn them off to get logic and pattern puzzles instead.</small></label></div>
+<div class="row"><button class="go" id="start">Start</button><button class="alt" id="resume" hidden></button></div>
+<p class="small" id="past" hidden></p>
+<p class="small">For ages 16 and up. This is an estimate for fun and practice, not a clinical assessment.</p>
+</div>
+<div id="mosaic" aria-label="Decorative tiles you can turn"></div>
+</main>
+
+<style>
+#count{position:fixed;inset:0;background:var(--gold);color:#14262b;display:grid;place-items:center;font:700 min(52vw,320px)/1 var(--disp);z-index:5}
+#count span{animation:pop .7s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+#test,#ex{min-height:100%;overflow-x:clip;display:grid;grid-template-rows:auto 1fr auto}
+.top{background:var(--blue);color:#fff;padding-block:14px 12px}
+.top .row{justify-content:space-between;flex-wrap:nowrap}
+#left{font:700 28px/1 var(--disp)}#left.low{color:var(--gold)}
+.top small{display:block;font-size:15px;color:#e2ecea;margin-bottom:3px}
+#nav{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:3px;margin-top:12px}
+#nav button{min-height:26px;height:26px;padding:0;border-radius:5px;background:#ffffff2e;font-size:13px;font-weight:700;transition:background .25s}
+#nav .done{background:#fff;color:#183a42}#nav .flag{box-shadow:inset 0 -5px var(--gold)}#nav .now{outline:3px solid var(--gold);outline-offset:1px}
+#nav .ok{background:#fff;color:#183a42}#nav .no{background:#f0957f;color:#14262b}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);animation:slide .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes slide{from{opacity:0;transform:translateX(28px)}}
+.puz{background:var(--field);padding:clamp(18px,3vw,44px) max(5vw,16px);display:grid;align-content:center;justify-items:center;gap:20px}
+.puz h2,.det h3{font:600 clamp(21px,2.2vw,27px)/1.35 Figtree,system-ui,sans-serif;max-width:32em;text-wrap:pretty;justify-self:start}
+.puz h2:focus{outline:none}
+.side{padding:clamp(18px,3vw,44px) max(5vw,16px);display:grid;align-content:center;gap:16px}
+.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:min(460px,54vh)}
+.mx>*{background:var(--bg);border-radius:10px;aspect-ratio:1;padding:9%}
+.mx .q,.q{background:var(--gold)!important;color:#14262b;display:grid;place-items:center;font:700 clamp(24px,4vw,40px)/1 var(--disp)}
+.mx .n{display:grid;place-items:center;padding:0;font:700 clamp(20px,3vw,30px)/1 var(--disp)}
+.ser{display:flex;flex-wrap:wrap;gap:6px;justify-self:start}
+.ser>*{background:var(--bg);border-radius:10px;padding:14px 10px;min-width:48px;text-align:center;font:700 clamp(18px,2.2vw,25px)/1.2 var(--disp)}
+.ser .q{font-size:clamp(18px,2.2vw,25px)}
+.clues{margin:0;padding:0;list-style:none;display:grid;gap:8px;width:100%;max-width:560px;justify-self:start}
+.clues li{background:var(--bg);border-radius:10px;padding:11px 16px}
+.one{width:min(100%,280px)}.wide{display:flex;gap:14px;width:100%;max-width:460px;justify-content:center}.wide>*{flex:1;max-width:150px}
+.opts{display:grid;gap:10px}.opts.fig{grid-template-columns:repeat(3,minmax(0,1fr));max-width:500px;width:100%;justify-self:center}.opts.sh{grid-template-columns:1fr 1fr}
+.opts button,.opts div{position:relative;border:2px solid var(--line);border-radius:12px;background:var(--bg);text-align:left;padding:12px 14px;display:flex;align-items:center;gap:12px;font-weight:500;font-size:19px;transition:border-color .15s,background .15s,transform .15s}
+.opts.fig>*{display:block;padding:24px 14% 12px}.opts.sh>*{font:700 23px/1.2 var(--disp)}
+.opts i{font:700 16px/1 Figtree,sans-serif;color:var(--soft);flex:none;width:1em}.opts.fig i{position:absolute;left:10px;top:9px}
+.opts button:hover:not(:disabled){border-color:var(--act);transform:translateY(-2px)}
+.opts .sel{border-color:var(--act);background:light-dark(#fbeecb,#40402f);box-shadow:inset 0 0 0 2px var(--act)}
+.opts button:disabled{opacity:1}
+.opts .good{border-color:var(--act);box-shadow:inset 0 0 0 2px var(--act)}.opts .bad{border-color:var(--coral);box-shadow:inset 0 0 0 2px var(--coral)}
+.opts em{font:700 13px/1.2 Figtree,sans-serif;margin-left:auto;color:var(--act)}.opts .bad em{color:var(--coral)}
+.opts.fig em{position:absolute;right:8px;top:8px}
+#fb{border-radius:12px;padding:14px 16px;background:var(--field)}#fb b{display:block}#fb.no b{color:var(--coral)}
+.bar{border-top:1px solid var(--line);padding-block:12px;background:var(--bg);position:sticky;bottom:0}
+.bar .wrap{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.bar .row{gap:4px;flex-wrap:nowrap}.bar .row button{padding:10px 12px;border-radius:10px}.bar .row button:hover:not(:disabled){background:var(--field)}
+.bar [aria-pressed=true]{background:var(--gold);color:#14262b}
+.keys{font-size:15px;color:var(--soft)}
+dialog{border:0;border-radius:18px;padding:28px;max-width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0c181bb3}
+dialog h2{font-size:24px;margin-bottom:10px}dialog .row{margin-top:20px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr);align-content:start}#nav{grid-template-columns:repeat(13,minmax(0,1fr))}.keys{display:none}.mx{max-width:min(310px,38vh)}.one{width:190px}.puz{gap:14px}.puz,.side{align-content:start}.bar .row button{padding:10px 8px}.go{padding:14px 18px}.side{padding-bottom:28px}}
+</style>
+<div id="count" hidden aria-hidden="true"></div>
+<style>
+#warm{min-height:100%;background:var(--blue);color:#fff;display:grid;grid-template-rows:auto 1fr}
+#warm header{padding-block:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}#warm header b{font:700 24px/1 var(--disp)}
+#fuse{height:6px;background:#ffffff33}#fuse i{display:block;height:100%;background:var(--gold);transform-origin:left}
+#wb{display:grid;align-content:center;justify-items:center;gap:26px;padding-block:28px;text-align:center}
+#wb h1{font-size:clamp(28px,4vw,44px)}#wb p{max-width:50ch}
+.sym{display:grid;grid-template-columns:auto auto;gap:clamp(14px,3vw,34px);align-items:center}
+.sym>div{display:flex;gap:clamp(6px,1.4vw,14px);padding:clamp(10px,1.8vw,18px);border-radius:16px;background:#fff;color:#14262b}.sym>div:first-child{background:var(--gold)}
+.sym svg{width:clamp(38px,7vw,92px);height:auto}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(100%,420px)}.yn button{background:#fff;color:#14262b;border-radius:14px;padding:18px;font-size:20px}.yn button:active{background:var(--gold)}
+#dig{font:700 clamp(120px,30vw,240px)/1 var(--disp);color:var(--gold);min-height:1em}
+#got{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#got span{width:42px;height:54px;border-radius:10px;border:2px solid #ffffff77;display:grid;place-items:center;font:700 22px/1 var(--disp)}#got .on{background:#fff;color:#14262b;border-color:#fff}
+.pad9{display:grid;grid-template-columns:repeat(3,76px);gap:10px}.pad9 button{background:#fff;color:#14262b;border-radius:12px;min-height:58px;font:700 22px/1 var(--disp)}.pad9 .u{background:none;color:#fff;border:2px solid #ffffff77;font:600 16px/1 Figtree,sans-serif}.pad9 .go{grid-column:span 2;background:var(--gold);color:#14262b;font:600 17px/1 Figtree,sans-serif}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,18px);width:min(100%,560px)}.cols button{background:#fff;color:#14262b;border-radius:16px;padding:14px 8px;display:grid;justify-items:center;gap:8px}.cols button:active{background:var(--gold)}.cols b{font:700 30px/1 var(--disp)}.cols div{display:flex;justify-content:center;gap:4px;width:100%}.cols svg{width:30%;max-width:52px;height:auto}
+#probe{background:var(--gold);color:#14262b;border-radius:20px;padding:18px}#probe svg{width:clamp(90px,18vw,140px)}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.facts li{border:2px solid #ffffff55;border-radius:99px;padding:6px 16px;font-size:16px}
+.route{display:flex;gap:6px;width:min(100%,520px)}.route i{flex:1;height:10px;border-radius:4px;background:#ffffff33}.route .d{background:#fff}.route .n{background:var(--gold)}
+@media(max-width:560px){.sym{grid-template-columns:auto;justify-items:center}}
+</style>
+<main id="warm" hidden><header class="pad"><span id="wt"></span><b id="wc" class="num"></b><button id="wq">Exit</button></header><div style="display:grid;grid-template-rows:auto 1fr"><div id="fuse"><i></i></div><div id="wb" class="pad"></div></div></main>
+<style>
+.word{font:700 clamp(26px,3.6vw,44px)/1.15 var(--disp);background:var(--bg);border-radius:14px;padding:clamp(20px,3vw,36px) clamp(14px,2.4vw,32px);text-align:center;width:100%;max-width:480px;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:520px}.pair .word{font-size:clamp(19px,2.4vw,30px)}
+.tb{height:8px;background:#ffffff2e;border-radius:4px;overflow:hidden;margin-top:12px}.tb i{display:block;height:100%;background:var(--gold);transform-origin:left}
+.scales{display:grid;gap:14px;width:100%;max-width:360px}.scales svg{background:var(--bg);border-radius:12px;padding:8px 6px 6px}.scales svg:last-child{box-shadow:0 0 0 3px var(--gold)}
+.bdt{max-width:300px;width:min(100%,46vh)}#brd{position:relative;width:min(100%,300px,42vh);justify-self:center}#brd svg{width:100%}#brd div{position:absolute;inset:0;display:grid}#brd div button{min-height:0;border:1px solid var(--line);padding:0}#brd div button:hover{box-shadow:inset 0 0 0 3px var(--gold)}
+.pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:400px;width:100%;justify-self:center}.pal button{padding:5px;border-radius:12px;border:3px solid transparent;background:var(--field)}.pal [aria-pressed=true]{border-color:var(--ink);background:var(--gold)}
+.sample{background:var(--gold);color:#14262b;border-radius:10px;padding:8px 14px;font-weight:600;font-size:16px;justify-self:start}
+.opts.vp>*{padding:22px 8px 6px}.bds{display:grid;grid-template-columns:1fr 1fr;gap:16px}.bds svg{width:100%}.bds b{display:block;margin-bottom:6px}
+@media(max-width:760px){.bdt{width:min(60%,200px)}.scales{max-width:270px;gap:8px}.word{padding:18px 12px}.vpt{width:170px}}
+</style>
+<main id="ex" hidden><header class="top pad"><div class="wrap"><div class="row"><div><small id="x1"></small><b id="x2"></b></div><div style="text-align:right"><small id="x3">Time for this one</small><b id="x4" class="num"></b></div></div><div class="tb"><i id="x5"></i></div></div></header>
+<div class="stage" id="xs"><section class="puz" id="xp"></section><section class="side" id="xo"></section></div>
+<footer class="bar pad"><div class="wrap"><div class="row"><button id="xq">Exit</button><button id="xn">Don’t know</button></div><span class="keys" id="xk"></span><button class="go" id="xg">Confirm</button></div></footer></main>
+<main id="test" hidden>
+<header class="top pad"><div class="wrap">
+<div class="row"><div><small>Time left</small><span id="left" class="num" role="timer">16:30</span></div><div><small id="topic"></small><b id="pos"></b></div><div><small>This question</small><b id="qt" class="num">0:00</b></div></div>
+<div id="nav" aria-label="Questions"></div></div></header>
+<div id="stage" class="stage"><section id="puz" class="puz"></section><section id="side" class="side"></section></div>
+<footer class="bar pad"><div class="wrap"><div class="row"><button id="quit">Exit</button><button id="back">Back</button><button id="mark" aria-pressed="false">Flag</button></div><span class="keys">Keys: A to F, Enter, arrows</span><button class="go" id="next">Skip</button></div></footer>
+</main>
+<dialog id="dlg"><h2 id="dh"></h2><p id="dp"></p><div class="row"><button class="go" id="dy"></button><button class="alt" id="dn">Keep going</button></div></dialog>
+<div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+
+<style>
+#res .hero{background:var(--blue);color:#fff;padding-block:clamp(24px,4vw,48px) 0}
+.hero .wrap:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px clamp(20px,5vw,64px);align-items:end}
+.hero h1{font-size:18px;font-weight:500;grid-column:1/-1}
+#iq{font:700 clamp(96px,17vw,190px)/.9 var(--disp);letter-spacing:-.04em;color:var(--gold)}
+#say{font:700 clamp(20px,2.8vw,32px)/1.2 var(--disp);text-wrap:balance}#rng{margin-top:10px;max-width:46ch}
+#bell{display:block;width:100%;height:clamp(230px,36vw,400px);margin-top:18px}
+#facts{background:var(--deep);color:#fff;padding-block:24px}
+#facts dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#facts dd{margin:0;font:700 clamp(21px,3vw,34px)/1.15 var(--disp)}#facts dt{font-size:15px;color:#e2ecea}#facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.sec{padding-block:clamp(32px,5vw,64px)}.sec h2{font-size:clamp(24px,3.2vw,36px);margin-bottom:8px}.sec .lead{max-width:62ch;color:var(--soft);margin-bottom:22px}
+.dom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.dom.ten{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.dom article{background:var(--field);border-radius:16px;padding:20px}.dom svg{width:44px;height:44px;margin-bottom:12px}.dom b{display:block;font:700 28px/1.2 var(--disp)}
+.pips{display:flex;gap:4px;margin:12px 0 10px}.pips span{flex:1;height:12px;border-radius:3px;background:var(--act)}.pips .no{background:var(--coral)}.pips .sk{background:none;box-shadow:inset 0 0 0 2px var(--line)}
+.dom small{font-size:15px;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tools button{padding:9px 16px;border:2px solid var(--line);border-radius:99px;font-size:15px}.tools [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q-row{width:100%;display:grid;grid-template-columns:2.2em 8.6em 6.6em minmax(0,1fr) 3.6em;gap:12px;align-items:center;text-align:left;padding:8px 6px;border-top:1px solid var(--line);border-radius:0;font-weight:500}
+.q-row:hover{background:var(--field)}.q-row strong{display:flex;align-items:center;gap:7px;color:var(--act)}.q-row strong svg{width:18px;height:18px;flex:none}.q-row .no{color:var(--coral)}.q-row .sk{color:var(--soft)}
+.q-row u{display:block;height:16px;border-radius:4px;background:var(--act);min-width:3px;transform-origin:left;}.fresh u{animation:grow .7s cubic-bezier(.2,.8,.3,1) both}@keyframes grow{from{transform:scaleX(0)}}
+.q-row>span:nth-child(4){position:relative}.q-row s{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}.q-row u.no{background:var(--coral)}.q-row u.sk{background:var(--line)}.q-row>.num:last-child{text-align:right;font-weight:700}
+.det{background:var(--field);border-radius:16px;padding:clamp(16px,3vw,28px);margin:6px 0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.det>div{display:grid;gap:16px;align-content:start}.det .mx{max-width:300px}.det .why{background:var(--gold);color:#14262b;border-radius:12px;padding:14px 16px}
+.end{background:var(--blue);color:#fff}.end .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}.end p+p{margin-top:12px}
+#how p+p,#how{margin-top:12px}.src{font-size:15px}.src a{color:#fff}.tries{list-style:none;margin:0 0 20px;padding:0}.tries li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff55}
+@media(max-width:760px){.hero .wrap:first-child{grid-template-columns:minmax(0,1fr)}#facts dl,.dom,.dom.ten{grid-template-columns:repeat(2,minmax(0,1fr))}.q-row{grid-template-columns:1.6em 6.1em minmax(0,1fr) 2.9em;gap:8px;font-size:15px}.q-row .kind{display:none}.det,.end .wrap{grid-template-columns:minmax(0,1fr)}.dom article{padding:16px}}
+</style>
+<main id="res" hidden>
+<div class="hero pad"><div class="wrap"><h1 tabindex="-1" id="rh">Your estimated IQ</h1><div id="iq" class="num">100</div><div><p id="say"></p><p id="rng"></p></div></div><div class="wrap"><canvas id="bell" role="img"></canvas></div></div>
+<div id="facts" class="pad"><dl class="wrap" id="fl"></dl></div>
+<style>
+#mix{display:grid;gap:4px}#mix>div{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+#mix b{font:700 24px/1 var(--disp);text-align:right}#mix strong{display:block}#mix small{font-size:15px;color:var(--soft);grid-column:2/4}
+.tr{height:20px;border-radius:5px;background:var(--field);position:relative}.tr i{position:absolute;inset:0 auto 0 0;background:var(--act);border-radius:5px}.tr::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+@media(max-width:560px){#mix>div{grid-template-columns:minmax(0,1fr) 4em}#mix .tr{grid-column:1/3;grid-row:2}#mix small{grid-column:1/3}}
+</style>
+<section class="sec pad" style="padding-bottom:0"><div class="wrap"><h2>What made up your score</h2><p class="lead" id="ml"></p><div id="mix"></div></div></section>
+<section class="sec pad"><div class="wrap"><h2 id="dt"></h2><p class="lead" id="dl"></p><div class="dom" id="dom"></div></div></section>
+<section class="sec pad" style="padding-top:0"><div class="wrap"><h2>Every question, timed and marked</h2><p class="lead" id="tl"></p><div class="tools" id="tools"></div><div id="list"></div></div></section>
+<section class="sec pad end"><div class="wrap"><div><h2>How the score works</h2><div id="how"></div></div><div><h2 id="th">Your attempts</h2><ul class="tries num" id="tries"></ul><div class="row"><button class="go" id="again">Take a new test</button><button class="alt" id="copy">Copy results</button></div><div class="row" style="gap:12px 24px;margin-top:8px"><a class="lnk" href="profile.html">See my profile</a><a class="lnk" href="index.html">All tests</a></div></div></div></section>
+</main>
+
+<script id="engine">
+// ---------- Puzzle engine: every question is generated from a rule, so the answer is known by construction ----------
+const Engine=(()=>{
+let R;const seedR=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[ri(0,a.length-1)],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const until=f=>{for(let i=0;i<20000;i++){const v=f();if(v)return v}throw Error('no puzzle')};
+const range=n=>[...Array(n).keys()],bits=m=>{let c=0;while(m){c+=m&1;m>>=1}return c};
+// drawing
+const FILL=['none','var(--mid)','currentColor','var(--gold)','var(--coral)'],SH=['circle','square','triangle','diamond','hexagon','star','cross'];
+const poly=(n,r,cx,cy,o=0)=>range(n).map(i=>{const a=(i/n)*6.28318-1.5708+o;return(cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ');
+function shape(s,x,y,r,f=0,w=4){const a=`fill="${FILL[f]}" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round"`,p=q=>`<polygon points="${q}" ${a}/>`;
+if(s==='circle')return`<circle cx="${x}" cy="${y}" r="${r*.92}" ${a}/>`;
+if(s==='square')return`<rect x="${x-r*.82}" y="${y-r*.82}" width="${r*1.64}" height="${r*1.64}" ${a}/>`;
+if(s==='triangle')return p(poly(3,r*1.1,x,y+r*.15));if(s==='diamond')return p(`${x},${y-r*1.08} ${x+r*.78},${y} ${x},${y+r*1.08} ${x-r*.78},${y}`);
+if(s==='hexagon')return p(poly(6,r,x,y));
+if(s==='star')return p(range(10).map(i=>{const q=i%2?r*.48:r*1.1,b=i*.628318-1.5708;return(x+q*Math.cos(b)).toFixed(1)+','+(y+q*Math.sin(b)).toFixed(1)}).join(' '));
+const k=r*.34;return p([[-k,-r],[k,-r],[k,-k],[r,-k],[r,k],[k,k],[k,r],[-k,r],[-k,k],[-r,k],[-r,-k],[-k,-k]].map(c=>(x+c[0]).toFixed(1)+','+(y+c[1]).toFixed(1)).join(' '))}
+const S=(b,v='0 0 100 100')=>`<svg viewBox="${v}" aria-hidden="true">${b}</svg>`;
+const matrix=c=>`<div class="mx">${c.map(x=>x===null?'<div class="q">?</div>':`<div>${x}</div>`).join('')}</div>`;
+// six different options, one of them right
+function opts(ans,cands,n=6){const o=[ans];for(const c of cands){if(o.length===n)break;if(!o.includes(c))o.push(c)}if(o.length<n)return null;const s=shuf(o);return{o:s,a:s.indexOf(ans)}}
+const Q=(k,b,q,fig,op,why,type='')=>op&&{k,b,q,fig,...op,why,type};
+// Six options in which every feature is equally common, so the answer can't be found by comparing the options.
+// Two features: three values by two. Three features: a cube of eight combinations without one opposite pair. The first value is always the right one.
+const pairs=(d,A,B)=>A.flatMap(a=>B.map(b=>d(a,b)));
+const cube=(d,A,B,C)=>{const v=pick([1,2,4]);return range(8).filter(i=>i!==v&&i!==7-v).map(i=>d(A[i&1],B[i>>1&1],C[i>>2&1]))};
+const NEXT='Which tile completes the pattern?';
+const mxq=(b,cells,cands,why)=>Q('Patterns',b,NEXT,matrix([...cells.slice(0,8),null]),opts(cells[8],cands),why,'fig');
+const G=range(9).map(i=>[Math.floor(i/3),i%3]);
+
+const P=[
+b=>{const s=shuf(SH).slice(0,4),f=ri(0,2),d=(x,g=f)=>S(shape(s[x],50,50,34,g));return mxq(b,G.map(([r,c])=>d((r+c)%3)),pairs(d,[1,0,2],[f,(f+1)%3]),'Every row and every column holds the same three shapes once each. The last row is missing just one of them.')},
+b=>{const s=shuf(SH).slice(0,3),f=ri(1,2),up=R()<.5,d=(x,n,g=f)=>S({1:[[50,50]],2:[[27,50],[73,50]],3:[[50,28],[27,71],[73,71]],4:[[27,27],[73,27],[27,73],[73,73]]}[n].map(p=>shape(s[x],...p,18,g)).join(''));const n=c=>up?c+1:3-c;return mxq(b,G.map(([r,c])=>d(r,n(c))),pairs(d,[2,1,0],[n(2),2]),`Each row keeps one shape, and the number of shapes goes ${up?'up':'down'} by one from left to right.`)},
+b=>{const st=pick([1,2,3])*pick([1,-1]),r0=shuf(range(8)).slice(0,3),d=a=>S(`<g transform="rotate(${(a%8+8)%8*45} 50 50)" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M50 86V26" fill="none"/><path d="M50 12L68 38H32Z" fill="currentColor"/></g>`);return mxq(b,G.map(([r,c])=>d(r0[r]+st*c)),shuf(range(8).map(d)),`In every row the arrow turns ${Math.abs(st)*45}° ${st>0?'clockwise':'counterclockwise'} at each step.`)},
+b=>{const s=shuf(SH).slice(0,3),g=shuf([0,1,2]),d=(x,f)=>S(shape(s[x],50,50,34,f));return mxq(b,G.map(([r,c])=>d((r+c)%3,g[(r+2*c)%3])),shuf(G).map(([x,f])=>d(x,f)),'Each row uses every shape once and every shading once. Work out the missing shape and the missing shading separately.')},
+b=>{const RG=[0,1,2,5,8,7,6,3],r0=shuf(range(8)).slice(0,3),dir=pick([1,-1]),d=(p,n)=>{const on=range(n).map(i=>RG[((p+i)%8+8)%8]);return S(range(9).map(i=>`<rect x="${4+i%3*31}" y="${4+Math.floor(i/3)*31}" width="28" height="28" rx="3" fill="${on.includes(i)?'currentColor':'none'}" stroke="currentColor" stroke-width="2.5"/>`).join(''))};const c8=r0[2]+2*dir;return mxq(b,G.map(([r,c])=>d(r0[r]+dir*c,r+1)),pairs(d,(k=>[0,1,2].map(i=>c8+k+i))(ri(-2,0)),[3,pick([2,4])]),`The dark block travels around the edge one square ${dir>0?'clockwise':'counterclockwise'} per step. It is one square long in the first row, two in the second and three in the third.`)},
+b=>{const o=shuf(['circle','square','hexagon','diamond']).slice(0,3),n=shuf(['triangle','star','cross','circle','square']).slice(0,3),f=shuf([0,1,2]),d=(x,y,z)=>S(shape(o[x],50,50,44)+shape(n[y],50,50,17,z,3));return mxq(b,G.map(([r,c])=>d((r+c)%3,(r+2*c)%3,f[c])),cube(d,[1,pick([0,2])],[0,pick([1,2])],[f[2],pick([f[0],f[1]])]),'Three rules run together. Outer shapes appear once per row, inner shapes appear once per row, and the inner shading stays the same down each column.')},
+b=>until(()=>{const m=()=>until(()=>{const x=ri(1,255);return bits(x)>=2&&bits(x)<=4&&x}),rows=range(3).map(()=>[m(),m()]);if(!rows.every(([x,y])=>(x&y)&&(x|y)!==x&&(x|y)!==y&&bits(x|y)<8))return;const [x,y]=rows[2],z=x|y;return mxq(b,rows.flatMap(([p,q])=>[seg(p),seg(q),seg(p|q)]),shuf([seg(x^y),seg(x&y),seg(z^1),seg(z^4),seg(z^32),seg(z^64),seg(z^16)]),'Lay the first tile over the second. The third tile shows every line from both.')}),
+b=>until(()=>{const m=()=>until(()=>{const x=ri(1,255);return bits(x)>=3&&bits(x)<=5&&x}),rows=range(3).map(()=>[m(),m()]);if(!rows.every(([x,y])=>(x&y)&&(x&~y)&&(y&~x)&&bits(x^y)>1))return;const [x,y]=rows[2],z=x^y;return mxq(b,rows.flatMap(([p,q])=>[seg(p),seg(q),seg(p^q)]),[seg(x|y),seg(x&y),...shuf([seg(z^2),seg(z^8),seg(z^16),seg(z^128),seg(z^64)])],'Combine the first two tiles, but any line that appears in both cancels out. The third tile keeps only lines found in exactly one of them.')}),
+b=>until(()=>{const u=pick([1,2,3]),v=pick([1,2,3]),A=range(3).map(()=>ri(0,7)),B=range(3).map(()=>ri(0,7)),s=shuf(SH).slice(0,3),w=x=>((x%8)+8)%8,cs=G.map(([r,c])=>[w(A[r]+u*c),w(B[r]-v*c),(r+c)%3]);if(cs.some(c=>c[0]===c[1]))return;
+const d=([p,q,x])=>{const at=(i,f)=>{const a=i*.785398-1.5708;return shape('circle',+(50+38*Math.cos(a)).toFixed(1),+(50+38*Math.sin(a)).toFixed(1),10,f,4)};return S('<circle cx="50" cy="50" r="38" fill="none" stroke="var(--mid)" stroke-width="2.5"/>'+at(p,2)+`<g>${at(q,0).replace('"none"','"var(--bg)"')}</g>`+shape(s[x],50,50,14,1,3))};const [p,q,x]=cs[8],al=cube((...c)=>c,[p,w(p+pick([1,-1]))],[q,w(q+pick([1,-1]))],[x,(x+ri(1,2))%3]);if(al.some(c=>c[0]===c[1]))return;
+return mxq(b,cs.map(d),shuf(al).map(d),`The solid dot moves ${u*45}° clockwise per step while the hollow dot moves ${v*45}° counterclockwise. The shape in the middle appears once per row.`)}),
+b=>until(()=>{const m=()=>until(()=>{const x=ri(1,511);return bits(x)>=3&&bits(x)<=5&&x}),rows=range(3).map(()=>[m(),m()]);if(!rows.every(([x,y])=>{const z=x^y;return(x&y)&&bits(z)>1&&bits(z)<7&&rot3(z)!==z&&rot3(rot3(z))!==z}))return;const [x,y]=rows[2],spin=(m,n)=>{while(n--)m=rot3(m);return g3(m)},op=pairs((n,m)=>spin(m,n),[1,...shuf([0,2,3]).slice(0,2)],[x^y,x|y]);if(new Set(op).size<6)return;return mxq(b,rows.flatMap(([p,q])=>[g3(p),g3(q),g3(rot3(p^q))]),op,'Squares that are dark in both tiles cancel out. Then the result is turned 90° clockwise to give the third tile.')})
+];
+function seg(m){const L=['M12 12H88','M88 12V88','M88 88H12','M12 88V12','M12 12L88 88','M88 12L12 88','M50 12V88','M12 50H88'];return S(`<path d="${L.filter((_,i)=>m>>i&1).join('')}" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>`+[[12,12],[88,12],[12,88],[88,88]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--mid)"/>`).join(''))}
+function g3(m){return S(range(9).map(i=>`<rect x="${4+i%3*31}" y="${4+Math.floor(i/3)*31}" width="28" height="28" rx="3" fill="${m>>i&1?'currentColor':'none'}" stroke="currentColor" stroke-width="2.5"/>`).join(''))}
+function rot3(m){let o=0;for(let i=0;i<9;i++)if(m>>i&1){const r=Math.floor(i/3),c=i%3;o|=1<<(c*3+2-r)}return o}
+
+// numbers
+const series=a=>`<div class="ser num">${a.map(x=>`<span>${x}</span>`).join('')}<span class="q">?</span></div>`;
+// The answer is equally likely to be the smallest option, the largest or any place in between. Tempting mistakes go in first.
+const near=(a,x=[])=>{const lo=ri(0,Math.min(5,a-1)),pool=[...new Set([...shuf(x),...shuf([1,2,3,-1,-2,-3]).map(d=>a+d),...[4,5,6,-4,-5,-6].map(d=>a+d)])].filter(v=>v>0&&v!==a&&Number.isInteger(v));return[...pool.filter(v=>v<a).slice(0,lo),...pool.filter(v=>v>a).slice(0,5-lo)].map(String)};
+const nq=(b,s,ans,x,why)=>Q('Numbers',b,'Which number comes next?',series(s),opts(String(ans),near(ans,x)),why,'sh');
+const N=[
+b=>{const a=ri(3,15),d=ri(4,9),s=range(6).map(i=>a+d*i);return nq(b,s.slice(0,5),s[5],[],`Add ${d} each time. ${s[4]} + ${d} = ${s[5]}.`)},
+b=>{const s=[ri(2,9)],d=ri(2,5),k=ri(2,4);for(let i=0;i<5;i++)s.push(s[i]+d+k*i);const l=d+k*4;return nq(b,s.slice(0,5),s[5],[s[4]+l-k,s[5]+k],`The gaps grow by ${k} each time. The next gap is ${l}, so ${s[4]} + ${l} = ${s[5]}.`)},
+b=>{const s=[ri(2,4)],c=pick([-1,1,2]);for(let i=0;i<5;i++)s.push(s[i]*2+c);return nq(b,s.slice(0,5),s[5],[s[4]*2,s[4]*2-c],`Double, then ${c>0?'add '+c:'subtract '+-c}. ${s[4]} × 2 ${c>0?'+':'−'} ${Math.abs(c)} = ${s[5]}.`)},
+b=>{const a=ri(3,12),d=ri(3,6),e=ri(40,60),f=ri(2,7),s=range(8).map(i=>i%2?e-f*(i-1)/2:a+d*i/2);return nq(b,s.slice(0,7),s[7],[s[6]+d,s[6]-f,s[5]+f],`Two series take turns. One goes up by ${d}, the other goes down by ${f}. The next number belongs to the second: ${s[5]} − ${f} = ${s[7]}.`)},
+b=>until(()=>{const k=pick([1,2,3,4,-1,-2]),rows=range(3).map(()=>[ri(2,6),ri(2,6)]);if(new Set(rows.flat()).size<4||new Set(rows.map(x=>x[0]*x[1])).size<3)return;const v=([x,y])=>x*y+k,z=v(rows[2]);const c=rows.flatMap(r=>[...r,v(r)]);return Q('Numbers',b,'Every row follows the same rule. Which number is missing?',`<div class="mx num">${c.map((x,i)=>i===8?'<div class="q">?</div>':`<div class="n">${x}</div>`).join('')}</div>`,opts(String(z),near(z,[z-k,z-2*k,rows[2][0]+rows[2][1]+k])),`Multiply the first two numbers, then ${k>0?'add '+k:'subtract '+-k}. ${rows[2][0]} × ${rows[2][1]} ${k>0?'+':'−'} ${Math.abs(k)} = ${z}.`,'sh')}),
+b=>{if(R()<.5){const p=[2,3,5,7,11,13],s=[ri(1,9)];p.forEach((x,i)=>s.push(s[i]+x));return nq(b,s.slice(0,6),s[6],[s[5]+15,s[5]+12,s[5]+14],`The gaps are the prime numbers 2, 3, 5, 7, 11. The next prime is 13, so ${s[5]} + 13 = ${s[6]}.`)}
+const ds=n=>[...String(n)].reduce((a,c)=>a+ +c,0),s=[ri(12,29)];for(let i=0;i<5;i++)s.push(s[i]+ds(s[i]));return nq(b,s.slice(0,5),s[5],[s[4]+s[4]-s[3],s[4]+9],`Add the digits of each number to the number itself. ${s[0]} + ${[...String(s[0])].join(' + ')} = ${s[1]}, and ${s[4]} + ${[...String(s[4])].join(' + ')} = ${s[5]}.`)}
+];
+
+// logic
+const NM=['Ana','Ben','Cleo','Dan','Eva','Finn','Gia','Hugo'];
+const clues=a=>`<ul class="clues">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
+const L=[
+b=>{const o=shuf(NM).slice(0,4),t=pick([0,3]);return Q('Logic',b,`Who is the ${t?'youngest':'oldest'}?`,clues(shuf([`${o[0]} is older than ${o[1]}.`,`${o[2]} is younger than ${o[1]}.`,`${o[2]} is older than ${o[3]}.`])),opts(o[t],shuf(o),4),`From oldest to youngest: ${o.join(', ')}.`)},
+b=>{const [x,y,z]=shuf(['blips','morks','tarns','quells','vints','snibs']);return Q('Logic',b,'Which statement must be true?',clues([`All ${x} are ${y}.`,`No ${y} are ${z}.`]),opts(`No ${x} are ${z}.`,shuf([`Some ${x} are ${z}.`,`All ${y} are ${x}.`,`All ${z} are ${x}.`,`Some ${z} are ${y}.`,`No ${x} are ${y}.`])),`All ${x} sit inside the group of ${y}, and that group shares nothing with ${z}. So no ${x} can be ${z}.`)},
+b=>{const [a,na,c,nc]=pick([['the oven is on','the oven is off','the lamp is red','the lamp is not red'],['the gate is open','the gate is closed','the bell is ringing','the bell is not ringing'],['the pump is running','the pump is stopped','the tank is full','the tank is not full']]);const U=s=>s[0].toUpperCase()+s.slice(1);return Q('Logic',b,'Which statement must also be true?',clues([`Whenever ${a}, ${c}.`]),opts(`If ${nc}, ${na}.`,shuf([`If ${c}, ${a}.`,`If ${na}, ${nc}.`,`${U(a)} right now.`,`If ${nc}, ${a}.`,`${U(c)} only when ${a}.`])),`If ${a}, then ${c}. So when ${nc}, it cannot be that ${a}. The reverse is not guaranteed, because ${c.split(' is ')[0]} could behave that way for another reason.`)},
+b=>{const t=ri(0,1),w=shuf(['MIND','BOLT','FARM','GOLD','CHIP','LAMB','DECK','HIKE']),[u,v]=w,sh=(s,f)=>[...s].map((c,i)=>String.fromCharCode((c.charCodeAt(0)-65+f(i)+26)%26+65)).join(''),rv=s=>[...s].reverse().join('');const enc=t?s=>sh(rv(s),()=>1):s=>sh(s,i=>i+1);const cs=[sh(v,()=>1),sh(v,i=>4-i),sh(v,i=>i),rv(sh(v,i=>i+1)),sh(v,i=>i+2),sh(v,i=>i+1),sh(rv(v),()=>2),sh(rv(v),i=>i+1),sh(v,()=>2)];return Q('Logic',b,`In a code, ${u} is written ${enc(u)}. How is ${v} written?`,series([u,enc(u),v]),opts(enc(v),shuf(cs)),t?`Write the word backwards, then move every letter one place forward in the alphabet. ${v} becomes ${rv(v)}, then ${enc(v)}.`:`Move the first letter 1 place forward in the alphabet, the second 2, the third 3 and the fourth 4. ${v} becomes ${enc(v)}.`,'sh')},
+b=>until(()=>{const o=shuf(NM).slice(0,5),al=perms([...o].sort()),I=(p,x)=>p.indexOf(x);const mk=()=>{const [x,y]=shuf(o),i=I(o,x),j=I(o,y);return pick([
+()=>i+1===j&&[`${x} is directly to the left of ${y}.`,p=>I(p,x)+1===I(p,y)],()=>i<j&&[`${x} is somewhere to the left of ${y}.`,p=>I(p,x)<I(p,y)],()=>Math.abs(i-j)>1&&[`${x} is not next to ${y}.`,p=>Math.abs(I(p,x)-I(p,y))>1],()=>(i===0||i===4)&&[`${x} is at one end.`,p=>[0,4].includes(I(p,x))],()=>Math.abs(i-j)===2&&[`Exactly one person is between ${x} and ${y}.`,p=>Math.abs(I(p,x)-I(p,y))===2]])()};
+let cl=[];const ok=c=>al.filter(p=>c.every(k=>k[1](p)));for(let t=0;t<60&&ok(cl).length>1;t++){const c=mk();if(c&&ok([...cl,c]).length<ok(cl).length)cl.push(c)}if(ok(cl).length!==1)return;for(const c of [...cl]){const r=cl.filter(k=>k!==c);if(ok(r).length===1)cl=r}if(cl.length<3||cl.length>4)return;const k=ri(1,3);return Q('Logic',b,`Five people sit in a row: ${[...o].sort().join(', ')}. Who is ${['','second from the left','in the middle','second from the right'][k]}?`,clues(cl.map(c=>c[0])),opts(o[k],shuf(o),5),`Only one order fits every clue. From left to right: ${o.join(', ')}.`)}),
+b=>until(()=>{const o=shuf(NM).slice(0,4),st=o.map(x=>{const y=pick(o.filter(n=>n!==x)),t=ri(0,2);return t===0?[x,`“${y} took it.”`,g=>g===y]:t===1?[x,`“${y} didn’t take it.”`,g=>g!==y]:[x,'“I didn’t take it.”',g=>g!==x]});const w=o.filter(g=>st.filter(s=>s[2](g)).length===1);if(w.length!==1||st.filter(s=>s[1].includes(' took')).length>2||st.filter(s=>s[1].includes('I didn')).length>1||st.filter(s=>s[1].includes('I didn')).length<1)return;const g=w[0],tr=st.find(s=>s[2](g))[0];return Q('Logic',b,'One of four people took the last cake. Exactly one of their statements is true. Who took it?',clues(st.map(s=>`${s[0]}: ${s[1]}`)),opts(g,shuf([...o,'Can’t be known']),5),`If ${g} took it, only ${tr}’s statement is true. Any other culprit makes the number of true statements something other than one.`)}),
+b=>until(()=>{const o=shuf(NM).slice(0,3),al=range(8).map(m=>o.map((_,i)=>!!(m>>i&1))),n3=['None','Exactly one','Exactly two'];const st=o.map((x,i)=>{const [j,k]=shuf([0,1,2].filter(v=>v!==i)),t=ri(0,3),n=ri(1,2);return[[`“${o[j]} is a liar.”`,a=>!a[j]],[`“${o[j]} and ${o[k]} are the same type.”`,a=>a[j]===a[k]],[`“${n3[n]} of us tell${n===1?'s':''} the truth.”`,a=>a.filter(Boolean).length===n],[`“${o[j]} and I are different types.”`,a=>a[j]!==a[i]]][t]});if(new Set(st.map(s=>s[0].replace(/“\w+/,''))).size<2)return;const w=al.filter(a=>st.every((s,i)=>s[1](a)===a[i]));if(w.length!==1)return;const lab=a=>{const t=o.filter((_,i)=>a[i]);return t.length===3?'All three':t.length===0?'None of them':t.length===1?'Only '+t[0]:t.join(' and ')};return Q('Logic',b,'Truth-tellers always tell the truth and liars always lie. Who tells the truth?',clues(st.map((s,i)=>`${o[i]}: ${s[0]}`)),opts(lab(w[0]),shuf(al.map(lab))),`Try each combination. Only one is consistent: ${o.map((x,i)=>`${x}’s statement is ${w[0][i]?'true, so '+x+' is a truth-teller':'false, so '+x+' is a liar'}`).join('; ')}.`)})
+];
+
+// spatial
+const nrm=c=>{const x=Math.min(...c.map(p=>p[0])),y=Math.min(...c.map(p=>p[1]));return c.map(p=>[p[0]-x,p[1]-y]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])},rt=c=>nrm(c.map(([x,y])=>[-y,x])),mir=c=>nrm(c.map(([x,y])=>[-x,y])),ks=c=>JSON.stringify(c),rots=c=>{const o=[nrm(c)];for(let i=0;i<3;i++)o.push(rt(o[i]));return o};
+const blob=c=>{const w=Math.max(...c.map(p=>p[0]))+1,h=Math.max(...c.map(p=>p[1]))+1,u=23,ox=50-w*u/2,oy=50-h*u/2;return S(c.map(([x,y])=>`<rect x="${ox+x*u}" y="${oy+y*u}" width="${u}" height="${u}" fill="var(--mid)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`).join(''))};
+const grow=n=>{const c=[[0,0]];while(c.length<n){const [x,y]=pick(c),d=pick([[1,0],[-1,0],[0,1],[0,-1]]),p=[x+d[0],y+d[1]];if(!c.some(q=>q[0]===p[0]&&q[1]===p[1]))c.push(p)}return nrm(c)};
+const g4=(m,x=0,y=0)=>range(16).map(i=>`<rect x="${x+4+i%4*23}" y="${y+4+Math.floor(i/4)*23}" width="23" height="23" fill="${m>>i&1?'currentColor':'none'}" stroke="var(--mid)" stroke-width="2"/>`).join('');
+const m4=(m,f)=>{let o=0;for(let i=0;i<16;i++)if(m>>i&1){const [r,c]=f(i>>2,i&3);o|=1<<(r*4+c)}return o};
+const SHEET='<rect x="2" y="2" width="96" height="96" ';
+const hole=m=>S(SHEET+'fill="none" stroke="currentColor" stroke-width="3"/>'+range(16).filter(i=>m>>i&1).map(i=>`<circle cx="${14+(i&3)*24}" cy="${14+(i>>2)*24}" r="7.5" fill="currentColor"/>`).join(''));
+// folds: side that moves -> kept columns/rows, mirror function
+const FD={left:{keep:(r,c)=>c>1,m:(r,c)=>[r,3-c],line:'M50 2V98',ar:'M28 58Q50 34 72 58',half:[2,2,48,96],tr:(r,c)=>[r,(c+2)%4]},right:{keep:(r,c)=>c<2,m:(r,c)=>[r,3-c],line:'M50 2V98',ar:'M72 58Q50 34 28 58',half:[50,2,48,96],tr:(r,c)=>[r,(c+2)%4]},top:{keep:(r,c)=>r>1,m:(r,c)=>[3-r,c],line:'M2 50H98',ar:'M58 28Q34 50 58 72',half:[2,2,96,48],tr:(r,c)=>[(r+2)%4,c]},bottom:{keep:(r,c)=>r<2,m:(r,c)=>[3-r,c],line:'M2 50H98',ar:'M58 72Q34 50 58 28',half:[2,50,96,48],tr:(r,c)=>[(r+2)%4,c]}};
+function foldQ(b,two,nh){return until(()=>{const f=[pick(['left','right'])];if(two){f.push(pick(['top','bottom']));if(R()<.5)f.reverse()}else if(R()<.5)f[0]=pick(['top','bottom']);
+const cells=range(16).filter(i=>f.every(k=>FD[k].keep(i>>2,i&3))),un=(m,how='m')=>[...f].reverse().reduce((a,k)=>a|m4(a,FD[k][how]),m),hs=shuf(cells).slice(0,nh).reduce((a,i)=>a|1<<i,0),ans=un(hs);
+const box=k=>{let [x,y,w,h]=[2,2,96,96];for(const j of f.slice(0,k)){if(j==='left'){x=50;w=48}if(j==='right')w=48;if(j==='top'){y=50;h=48}if(j==='bottom')h=48}return[x,y,w,h]};
+const R4=(q,a)=>`<rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" ${a}/>`,ghost=SHEET+'fill="none" stroke="var(--mid)" stroke-width="1.5" stroke-dasharray="4 4"/>';
+const mk='<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--act)"/></marker></defs>';
+const pan=f.map((k,i)=>{const q=box(i),h=FD[k].half,x=Math.max(q[0],h[0]),y=Math.max(q[1],h[1]),w=Math.min(q[0]+q[2],h[0]+h[2])-x,z=Math.min(q[1]+q[3],h[1]+h[3])-y;const dx=q[2]<90?(q[0]>9?20:-20):0,dy=q[3]<90?(q[1]>9?18:-18):0;return S(mk+ghost+R4(q,'fill="var(--bg)" stroke="currentColor" stroke-width="3"')+R4([x,y,w,z],'fill="var(--mid)" opacity=".55"')+`<path d="${k==='left'||k==='right'?`M50 ${q[1]}V${q[1]+q[3]}`:`M${q[0]} 50H${q[0]+q[2]}`}" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5"/><path d="${FD[k].ar}" transform="translate(${k==='left'||k==='right'?0:dx} ${k==='left'||k==='right'?dy:0})" fill="none" stroke="var(--act)" stroke-width="5" marker-end="url(#ah)"/>`)});
+pan.push(S(ghost+R4(box(f.length),'fill="var(--bg)" stroke="currentColor" stroke-width="3"')+range(16).filter(i=>hs>>i&1).map(i=>`<circle cx="${14+(i&3)*24}" cy="${14+(i>>2)*24}" r="7.5" fill="currentColor"/>`).join('')));
+const alt=shuf(range(6)).map(()=>un(shuf(cells).slice(0,nh).reduce((a,i)=>a|1<<i,0)));const c=[un(hs,'tr'),hs,...(two?[hs|m4(hs,FD[f[0]].m),hs|m4(hs,FD[f[1]].m)]:[]),...alt];
+return Q('Spatial',b,`A square sheet is folded ${two?'twice':'once'}, then holes are punched through all layers. What does it look like unfolded?`,`<div class="wide">${pan.join('')}</div>`,opts(hole(ans),(two?[c[0],...shuf(c.slice(1))]:shuf(c)).map(hole)),`Unfold ${two?'one step at a time':'the sheet'}. Every hole appears again as a mirror image on the other side of the fold line, so ${nh} hole${nh>1?'s':''} become${nh>1?'':'s'} ${bits(ans)}.`,'fig')})}
+const NETS=[[[1,0],[0,1],[1,1],[2,1],[1,2],[1,3]],[[0,0],[0,1],[1,1],[2,1],[3,1],[3,2]],[[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],[[0,0],[0,1],[1,1],[2,1],[3,1],[1,2]],[[1,0],[0,1],[1,1],[2,1],[3,1],[2,2]],[[0,0],[1,0],[2,0],[2,1],[3,1],[4,1]],[[0,0],[1,0],[1,1],[2,1],[3,1],[2,2]]];
+// rolls a die over the net; returns the face id each cell ends up as (0/1, 2/3, 4/5 are opposite)
+function foldNet(net){const id={},go=([x,y],[t,bo,n,s,e,w])=>{const k=x+','+y;if(k in id||!net.some(c=>c[0]===x&&c[1]===y))return;id[k]=bo;go([x+1,y],[w,e,n,s,t,bo]);go([x-1,y],[e,w,n,s,bo,t]);go([x,y+1],[n,s,bo,t,e,w]);go([x,y-1],[s,n,t,bo,e,w])};go(net[0],[0,1,2,3,4,5]);return net.map(c=>id[c.join()])}
+const X=[
+b=>until(()=>{const c=grow(5),r=rots(c),m=rots(mir(c));if(new Set(r.map(ks)).size<4||r.some(x=>ks(x)===ks(m[0]))||Math.max(...c.flat())>3)return;const od=until(()=>{const d=grow(5);return![...r,...m].some(x=>ks(x)===ks(d))&&Math.max(...d.flat())<=3&&d});return Q('Spatial',b,'Which figure is this shape turned around, without flipping it over?',`<div class="one">${blob(c)}</div>`,opts(blob(r[ri(1,3)]),[...shuf(m).slice(0,3),...shuf(rots(od)),...shuf(rots(grow(5)))].filter(x=>!r.some(y=>ks(y)===ks(x))).map(blob)),'Turn the shape in your head and follow the bend. The close lookalikes are mirror images, which you could only get by flipping it over.','fig')}),
+b=>until(()=>{const m=shuf(range(16)).slice(0,6).reduce((a,i)=>a|1<<i,0),f=[(r,c)=>[r,3-c],(r,c)=>[r,c],(r,c)=>[3-r,c],(r,c)=>[c,3-r],(r,c)=>[3-r,3-c],(r,c)=>[3-c,r],(r,c)=>[c,r],(r,c)=>[3-c,3-r]],v=f.map(g=>m4(m,g));if(new Set(v).size<8)return;return Q('Spatial',b,'A mirror stands on the dashed line. Which tile shows the reflection?',`<div class="wide" style="max-width:380px">${S(g4(m)+'<path d="M108 0V100" stroke="var(--act)" stroke-width="3" stroke-dasharray="7 6"/><rect x="120" y="4" width="92" height="92" fill="var(--gold)"/><text x="166" y="66" text-anchor="middle" font-size="44" font-weight="700" fill="#14262b">?</text>','0 0 216 100').replace('<svg','<svg style="max-width:none"')}</div>`,opts(S(g4(v[0])),shuf(v.slice(1)).map(x=>S(g4(x)))),'Left and right swap while the rows stay at the same height. Squares nearest the mirror stay nearest the mirror.','fig')}),
+b=>foldQ(b,false,2),
+b=>until(()=>{const h=range(3).map(()=>range(3).map(()=>ri(0,4)));for(let x=0;x<3;x++)for(let y=0;y<3;y++){if(x)h[x][y]=Math.min(h[x][y],h[x-1][y]);if(y)h[x][y]=Math.min(h[x][y],h[x][y-1])}const n=h.flat().reduce((a,c)=>a+c);if(n<11||n>18||h[0][0]<3||h[1][1]<1)return;let s='';const w=22,q=12.5,t=24;for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<h[x][y];z++){const cx=100+(x-y)*w,cy=112+(x+y)*q-z*t,p=(a,f)=>`<polygon points="${a.map(v=>(cx+v[0])+','+(cy+v[1])).join(' ')}" fill="${f}" stroke="#14262b" stroke-width="1.8" stroke-linejoin="round"/>`;s+=p([[0,-t],[w,q-t],[0,2*q-t],[-w,q-t]],'#f2c14e')+p([[-w,q-t],[0,2*q-t],[0,2*q],[-w,q]],'#24505a')+p([[w,q-t],[0,2*q-t],[0,2*q],[w,q]],'#86b8b5')}return Q('Spatial',b,'How many cubes are in this stack? Every cube rests on another cube or on the floor.',`<div class="one">${S(s,'28 10 144 182')}</div>`,opts(String(n),near(n)),`Count the height of each column, including cubes hidden underneath. From the back corner to the front the columns are ${h.map(r=>r.join(', ')).join(' / ')}, which makes ${n}.`,'sh')}),
+b=>{const net=pick(NETS),id=foldNet(net),s=shuf(['circle','square','triangle','diamond','star','cross']),t=ri(0,5),o=id.indexOf(id[t]^1),W=Math.max(...net.map(c=>c[0]))+1,H=Math.max(...net.map(c=>c[1]))+1;const ic=x=>S(shape(x,50,50,32,1));return Q('Spatial',b,`This net folds into a cube. Which symbol ends up opposite the ${s[t]}?`,`<div class="one" style="max-width:${W*68}px">${S(net.map(([x,y],i)=>`<rect x="${x*60+2}" y="${y*60+2}" width="60" height="60" fill="${i===t?'var(--gold)':'var(--bg)'}" stroke="currentColor" stroke-width="3"/><g ${i===t?'color="#14262b"':''}>${shape(s[i],x*60+32,y*60+32,17,i===t?2:1,3)}</g>`).join(''),`0 0 ${W*60+4} ${H*60+4}`)}</div>`,opts(ic(s[o]),shuf(s.filter((_,i)=>i!==t)).map(ic),5),`Fold the net around one face. The ${s[t]} and the ${s[o]} land on opposite sides. In a straight strip of squares, faces two steps apart are always opposite.`,'fig')},
+b=>foldQ(b,true,2)
+];
+const BANK={P:[-2.3,-1.8,-1.2,-.7,-.2,.3,.8,1.4,1.9,2.6],N:[-1.7,-.8,0,.6,1.7],L:[-2,-1,-.1,.4,.9,1.5,2.3],X:[-1,-.5,.2,.5,1,1.7]};
+const GEN={P,N,L,X},PLAN=['P0','P2','P3','P4','P5','P6','P7','P8','P9','L0','L1','L2','L4','L5','L6','X0','X1','X2','X3','X4','X5'],NUM=['N0','N1','N2','N3','N4'],SUB=['P1','P4','L3','L4','P7'];
+// expected seconds for an average person: about 12 for the easiest, 72 for the hardest, more where there is text to read
+const expect=q=>Math.round(Math.exp(2.48+.37*(q.b+2.3))*(q.k==='Logic'?1.25:1));
+function build(seed,math=true){R=seedR(seed);return[...PLAN,...(math?NUM:SUB)].map(c=>{const b=BANK[c[0]][+c[1]];const q=until(()=>GEN[c[0]][+c[1]](b));q.t=expect(q);return q}).sort((a,b)=>a.b-b.b)}
+// processing speed: is either target in the row of five?
+const GL=['M20 80L50 20L80 80','M20 20L50 80L80 20','M20 20H80V80','M80 20H20V80','M20 80H80V20','M20 20V80H80','M50 18V82M18 50H82','M22 22L78 78M78 22L22 78','M20 34H80M20 66H80','M34 20V80M66 20V80','M18 64A32 32 0 0 1 82 64','M18 36A32 32 0 0 0 82 36','M20 72H80M50 72V22','M20 28H80M50 28V78'];
+const glyph=i=>S(`<path d="${GL[i]}" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`);
+function trial(){R=Math.random;const g=shuf(range(GL.length)),yes=R()<.5,t=g.slice(0,2),row=g.slice(2,7);if(yes)row[ri(0,4)]=pick(t);return{yes,t:t.map(glyph),row:row.map(glyph)}}
+// ---------- Scoring ----------
+// How sharply one answer separates higher from lower ability, by kind of puzzle. Set to match the reliability of the
+// same kinds of question in the ICAR (Condon & Revelle, 2014: 96,958 people), not the sharper value a design would hope for.
+const SLOPE={Patterns:1,Numbers:1.45,Logic:1,Spatial:1.1};
+// Bayesian estimate with a three-parameter model. x: 1 right, 0 wrong, null no answer.
+// No answer earns the odds of a blind guess, as in NAEP, so guessers and careful people are treated alike.
+function estimate(rs){let w=0,m=0,v=0;const T=[];for(let t=-4;t<=4;t+=.05){let l=-t*t/2;for(const {b,s,c,x} of rs){const p=c+(1-c)/(1+Math.exp(-s*(t-b))),k=x??c;l+=k*Math.log(p)+(1-k)*Math.log(1-p)}const e=Math.exp(l);T.push([t,e]);w+=e;m+=t*e}m/=w;T.forEach(([t,e])=>v+=(t-m)**2*e);return{z:m,se:Math.sqrt(v/w)}}
+// skip: puzzles never opened before time ran out. They don't count either way.
+const ability=(qs,ans,skip=[])=>estimate(qs.map((q,i)=>({b:q.b,s:SLOPE[q.k],c:1/q.o.length,x:ans[i]<0?null:+(ans[i]===q.a)})).filter((_,i)=>!skip[i]));
+const cdf=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+return{rng:seedR,one:(c,b,seed)=>{R=seedR(seed>>>0);return until(()=>GEN[c[0]][+c[1]](b))},ability,estimate,SLOPE,build,cdf,shape,S,foldNet,NETS,trial,glyph,expect}})();
+if(typeof module!=='undefined')module.exports=Engine;
+</script>
+
+<script id="battery">
+// ---------- Full assessment: ten subtests in five areas, all original material ----------
+const Battery=(()=>{
+let R;const E=Engine,S=E.S,shape=E.shape,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[ri(0,a.length-1)],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a},range=n=>[...Array(n).keys()];
+const until=f=>{for(let i=0;i<40000;i++){const v=f();if(v)return v}throw Error('no item')};
+const mc=(q,fig,b,T,ans,wrong,why,type='')=>{const o=shuf([ans,...wrong]);return{q,fig,b,T,o,a:o.indexOf(ans),why,type}};
+
+// Word meanings: [word, answer, four wrong]. Two words per difficulty step.
+const VOC=[[-2.6,['Enormous','very large','very old','very loud','very cold'],['Repair','fix','borrow','hide','count']],
+[-2.3,['Fragile','easily broken','brightly colored all over','very heavy','hard to find'],['Assist','help','watch','argue','refuse']],
+[-2,['Hesitate','pause before acting','shout as loud as you can','agree at once','fall asleep'],['Ancient','very old','very wise','far away','badly damaged']],
+[-1.7,['Reluctant','unwilling','full of energy','careless','grateful'],['Abundant','plentiful','left behind','far away','carefully hidden']],
+[-1.4,['Obsolete','no longer used','almost impossible to see','badly made','very expensive'],['Candid','honest','sweet','nervous','secret']],
+[-1.1,['Meticulous','very careful about details','easily frightened by loud noises','slow to learn','quick to anger'],['Plausible','believable','praiseworthy','bendable','impossible']],
+[-.9,['Concise','short and clear','hidden from view','closely packed','hard to believe'],['Frugal','careful with money','easily broken','full of fruit','often hungry']],
+[-.7,['Imminent','about to happen','famous everywhere','long finished','deeply felt'],['Adversary','opponent','advisor','disaster','beginner']],
+[-.4,['Ambivalent','having mixed feelings','able to use both hands well','always on the move','wide awake'],['Tenacious','not giving up easily','easily bent out of shape','very tense','full of holes']],
+[-.1,['Mitigate','make less severe','copy closely','move to a new country','prove wrong'],['Lucid','clear','generous','shiny','loose']],
+[.2,['Pragmatic','practical','dramatic','stubborn','doubtful'],['Ubiquitous','found everywhere','the only one of its kind','out of date','very powerful']],
+[.5,['Ephemeral','lasting a short time','like a ghost or spirit','priceless','made of paper'],['Gregarious','sociable','greedy','angry','old-fashioned']],
+[.8,['Capricious','changing without warning','with plenty of room inside','greedy','charming'],['Assuage','soothe','persuade','attack','take for granted']],
+[1.1,['Taciturn','saying little','twisted','bad-tempered','tactful'],['Prosaic','dull and ordinary','poetic','longer than necessary','hopeful']],
+[1.4,['Obdurate','stubbornly unmoved','lasting for a long time','easily hidden','obedient'],['Perfunctory','done with little care','done exactly on schedule','required by law','done perfectly']],
+[1.6,['Laconic','using few words','lazy and slow','sarcastic','milky'],['Equanimity','calmness','fair treatment','hostility','similarity']],
+[1.9,['Perspicacious','having keen insight','sweating very heavily','easily seen','boastful'],['Obsequious','too eager to please','mournful','difficult to understand','unusual']],
+[2.2,['Pusillanimous','cowardly','cruel','generous','sickly'],['Lugubrious','mournful','oily','wealthy','talkative']],
+[2.5,['Pulchritude','beauty','cruelty','illness','courage'],['Tenebrous','dark','trembling','thin','holy']],
+[2.8,['Hebetude','dullness of mind','the state of being young','stubbornness','excess weight'],['Rubicund','red-faced','coarse','rounded','cheerful']]];
+// Shared ideas: [first, second, best answer, four weaker or wrong answers]
+const SIM=[[-2.5,['Carrot','Potato','Both are vegetables','Both are bright orange','Both are fruits','Both grow on trees'],['Rose','Daisy','Both are flowers','Both are always red','Both have thorns','Both are trees']],
+[-2.2,['Hammer','Saw','Both are tools','Both have teeth','Both are made of wood','Both are toys'],['Swimming','Tennis','Both are sports','Both are played with a ball','Both happen in water','Both need a partner']],
+[-1.8,['Bicycle','Train','Both are ways to travel','Both are powered by an engine','Both run on rails','Both are for children'],['Sofa','Bed','Both are furniture for resting','Both are usually found in bedrooms','Both are made of leather','Both seat three people']],
+[-1.4,['Fear','Pride','Both are emotions','Both are bad for you','Both make you run','Both are secrets'],['Whale','Bat','Both are mammals','Both spend their life in the sea','Both can fly','Both are fish']],
+[-1,['Kilogram','Meter','Both are units of measurement','Both tell how heavy things are','Both are machines','Both are used by cooks'],['Novel','Film','Both are ways to tell a story','Both have actors and a director','Both are printed on paper','Both describe true events']],
+[-.6,['Map','Blueprint','Both show how something is laid out','Both are printed on large sheets of paper','Both are used by drivers','Both show roads and rivers'],['Caterpillar','Tadpole','Both change into a different adult form','Both are young insects that feed on leaves','Both live under the water','Both are smaller than a coin']],
+[-.3,['Rust','Rot','Both slowly break a material down','Both give things an orange-brown color','Both happen only to metal','Both are caused by insects'],['Password','Key','Both let only certain people in','Both are made up of letters and numbers','Both are carried in a pocket','Both are used with computers']],
+[0,['Echo','Reflection','Both are waves bouncing back','Both can be heard clearly','Both need a sheet of glass','Both disappear in the dark'],['Umbrella','Roof','Both shield you from the weather','Both can be opened, closed and folded away','Both are found on houses','Both are held up by hand']],
+[.4,['Contract','Promise','Both commit someone to an action','Both are written and signed','Both are checked by lawyers','Both are kept secret by law'],['Vaccine','Fire drill','Both prepare you with a safe trial run','Both are given by trained doctors','Both take place inside schools','Both stop a danger that has begun']],
+[.7,['Dam','Law','Both hold back something that would run free','Both are built by engineers from concrete','Both are written down by a government','Both are found next to large rivers'],['Hypothesis','Rough draft','Both are early versions meant to be improved','Both are written by scientists during their work','Both are full of spelling mistakes','Both have already been proven correct']],
+[1,['Nostalgia','Regret','Both are feelings about the past','Both are pleasant to feel','Both are about mistakes','Both are felt only by the old'],['Currency','Language','Both work because people agree on them','Both are issued and printed by a national bank','Both are the same in every country','Both are used mainly when traveling']],
+[1.4,['Symmetry','Rhyme','Both are patterns of matching parts','Both are found mostly in poems','Both need two identical words','Both are measured with a ruler'],['Quarantine','Firewall','Both separate a threat to stop its spread','Both are used mainly by hospitals and doctors','Both destroy the threat right away','Both are built from solid material']],
+[1.8,['Erosion','Habit','Both are large effects of small repetition','Both are damage caused by running water','Both are choices that people make daily','Both are over within a single moment'],['Catalyst','Matchmaker','Both bring others together without joining in','Both are substances used in a laboratory','Both are changed forever by the outcome','Both are paid for the work that they do']],
+[2.2,['Axiom','Foundation','Both are laid first and hold up what follows','Both are proven by careful experiment','Both are poured from stone or concrete','Both are added at the end for support'],['Metaphor','Scale model','Both explain one thing by means of another','Both are used mainly by poets and other writers','Both are exact copies of the original','Both are smaller than the thing they describe']]];
+const word=(w,big)=>`<div class="word">${w}</div>`;
+const VQ='Which is closest in meaning?',SQ='How are these two alike? Pick the most important thing they share.';
+const voc=(b,w)=>mc(VQ,word(w[0]),b,20,w[1],w.slice(2),`“${w[0]}” means ${w[1]}.`);
+const sim=(b,w)=>mc(SQ,`<div class="pair">${word(w[0])}${word(w[1])}</div>`,b,30,w[2],w.slice(3),`${w[2]}. The other answers are untrue, fit only one of the two, or miss the main point.`);
+
+// Block patterns. Faces: 1 gold, 2 dark, 3 to 6 split along the diagonal
+const GD='#f2c14e',DK='var(--blk)',tri=['0,0 1,0 0,1','0,0 1,0 1,1','1,0 1,1 0,1','0,0 1,1 0,1'];
+const face=(f,x=0,y=0)=>!f?'':`<rect x="${x}" y="${y}" width="1.01" height="1.01" fill="${f===2?DK:GD}"/>`+(f>2?`<polygon transform="translate(${x} ${y})" points="${tri[f-3]}" fill="${DK}"/>`:'');
+const board=(g,n,lines)=>`<svg viewBox="-.04 -.04 ${n+.08} ${n+.08}" aria-hidden="true"><rect x="0" y="0" width="${n}" height="${n}" fill="var(--bg)"/>${lines||g.includes(0)?g.map((f,i)=>face(f,i%n,Math.floor(i/n))).join(''):`<rect width="${n}" height="${n}" fill="${GD}"/><g fill="${DK}" stroke="${DK}" stroke-width=".02" stroke-linejoin="round">${g.map((f,i)=>f===2?`<rect x="${i%n}" y="${Math.floor(i/n)}" width="1" height="1"/>`:f>2?`<polygon transform="translate(${i%n} ${Math.floor(i/n)})" points="${tri[f-3]}"/>`:'').join('')}</g>`}${lines?range(n-1).map(i=>`<path d="M${i+1} 0V${n}M0 ${i+1}H${n}" stroke="#fbfaf7" stroke-width=".035"/>`).join(''):''}<rect x="0" y="0" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width=".05"/></svg>`;
+const BDS=[[2,1,1],[2,2,1],[2,3,1],[2,4,1],[3,3,1],[3,5,1],[3,5,0],[3,6,0],[3,8,0],[3,9,0]];
+const bd=([n,h,l])=>{const g=until(()=>{const hs=shuf(range(n*n)).slice(0,h),g=range(n*n).map(i=>hs.includes(i)?ri(3,6):ri(1,2));return new Set(g).size>=Math.min(3,n+(h>1))&&(h===n*n||g.some(f=>f<3))&&(h>4||new Set(g.filter(f=>f>2)).size>=Math.min(h,2))&&g});return{kind:'bd',n,goal:g,lines:l,T:n===2?60:120,
+// expected seconds for an average adult: looking plus about a second per solid tile and three per split tile
+t:(2.5+1.1*(n*n-h)+3.3*h)*(l?1:1.2),q:'Build this pattern with the tiles.',fig:`<div class="one bdt">${board(g,n,l)}</div>`,why:'Work one tile at a time, starting from a corner. Solid tiles are quick to place, so find those first.'}};
+
+// Shape puzzles: which three of six pieces make the shape? Pieces may be turned but not flipped.
+const nrm=c=>{const x=Math.min(...c.map(p=>p[0])),y=Math.min(...c.map(p=>p[1]));return c.map(p=>[p[0]-x,p[1]-y]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])},rt=c=>nrm(c.map(([x,y])=>[-y,x])),ks=c=>c.map(p=>p.join('')).join(),rots=c=>{const o=[nrm(c)];for(let i=0;i<3;i++)o.push(rt(o[i]));return[...new Map(o.map(x=>[ks(x),x])).values()]},canon=c=>rots(c).map(ks).sort()[0];
+const linked=c=>{const s=new Set(c.map(p=>p.join())),q=[c[0].join()];s.delete(q[0]);while(q.length){const [x,y]=q.pop().split(',').map(Number);for(const n of[[x+1,y],[x-1,y],[x,y+1],[x,y-1]].map(p=>p.join()))if(s.delete(n))q.push(n)}return!s.size};
+const place=(c,W,H)=>rots(c).flatMap(r=>{const w=Math.max(...r.map(p=>p[0])),h=Math.max(...r.map(p=>p[1])),o=[];for(let x=0;x+w<W;x++)for(let y=0;y+h<H;y++)o.push(r.reduce((m,p)=>m|1<<((p[1]+y)*W+p[0]+x),0));return o});
+const tiles=(a,b,c,all)=>{const s=new Set(c);for(const x of a)for(const y of b)if(!(x&y)&&s.has(all&~(x|y)))return true;return false};
+const pieceSvg=(c,V)=>{const w=Math.max(...c.map(p=>p[0]))+1,h=Math.max(...c.map(p=>p[1]))+1,s=new Set(c.map(p=>p.join())),ox=(V-w)/2,oy=(V-h)/2;return`<svg viewBox="0 0 ${V} ${V}" aria-hidden="true"><g transform="translate(${ox} ${oy})">${c.map(([x,y])=>`<rect x="${x}" y="${y}" width="1" height="1" fill="var(--mid)" stroke="var(--field)" stroke-width=".05"/>`).join('')}<path d="${c.map(([x,y])=>[[0,-1,`M${x} ${y}h1`],[0,1,`M${x} ${y+1}h1`],[-1,0,`M${x} ${y}v1`],[1,0,`M${x+1} ${y}v1`]].filter(e=>!s.has([x+e[0],y+e[1]].join())).map(e=>e[2]).join('')).join('')}" fill="none" stroke="currentColor" stroke-width=".13" stroke-linecap="round"/></g></svg>`};
+const vp=(b,W,H,turn,T)=>until(()=>{const own=Array(W*H).fill(-1);shuf(range(W*H)).slice(0,3).forEach((c,i)=>own[c]=i);for(let g=0;g<400&&own.includes(-1);g++){const i=ri(0,W*H-1);if(own[i]<0)continue;const x=i%W,y=Math.floor(i/W),n=pick([[x+1,y],[x-1,y],[x,y+1],[x,y-1]]);if(n[0]<0||n[1]<0||n[0]>=W||n[1]>=H)continue;const j=n[1]*W+n[0];if(own[j]<0)own[j]=own[i]}
+if(own.includes(-1))return;const ps=range(3).map(k=>nrm(range(W*H).filter(i=>own[i]===k).map(i=>[i%W,Math.floor(i/W)])));if(ps.some(p=>p.length<3||p.length>W*H*.45))return;const keys=new Set(ps.map(canon));if(keys.size<3)return;
+const cand=[];for(const p of shuf(ps)){for(let t=0;t<8;t++){const q=p.filter((_,i)=>i!==ri(0,p.length-1));if(q.length!==p.length-1)continue;const [x,y]=pick(q),d=pick([[1,0],[-1,0],[0,1],[0,-1]]),n=[x+d[0],y+d[1]];if(p.some(c=>c[0]===n[0]&&c[1]===n[1]))continue;q.push(n);if(linked(q))cand.push(nrm(q))}if(b>.5)cand.push(nrm(p.map(([x,y])=>[-x,y])))}
+const dec=[];for(const c of shuf(cand)){if(Math.max(...c.flat())>4)continue;const k=canon(c);if(!keys.has(k)){keys.add(k);dec.push(c)}if(dec.length===3)break}if(dec.length<3)return;
+const all=(1<<W*H)-1,six=shuf([...ps.map(p=>[p,1]),...dec.map(p=>[p,0])]),pl=six.map(p=>place(p[0],W,H));let good=0,area=0;for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)for(let k=j+1;k<6;k++){if(six[i][0].length+six[j][0].length+six[k][0].length!==W*H)continue;area++;if(tiles(pl[i],pl[j],pl[k],all))good++}
+if(good!==1||area<6)return;const V=5.3,full=range(W*H).map(i=>[i%W,Math.floor(i/W)]);
+return{kind:'vp',b,T,c:1/Math.max(area,6),q:'Which three pieces fit together to make this shape? Pieces may be turned, but not flipped over.',fig:`<div class="one vpt">${pieceSvg(full,V)}</div>`,o:six.map(p=>pieceSvg(turn?pick(rots(p[0])):p[0],V)),a:range(6).filter(i=>six[i][1]).join(),type:'fig',why:'Start with the largest or oddest piece, find where it must go, then look for pieces that fill the gap exactly.'}});
+
+// Balance puzzles: work out what weighs the same
+const KS=['circle','square','triangle','diamond'],KF=[3,1,4,2];
+const grp=(v,w=96)=>{const l=v.flatMap((n,i)=>Array(n).fill(i)),per=l.length>4?Math.ceil(l.length/2):l.length,r=10.5,rows=Math.ceil(l.length/per);return{h:rows*25,s:l.map((k,i)=>{const row=Math.floor(i/per),inrow=Math.min(per,l.length-row*per);return shape(KS[k],w/2+(i%per-(inrow-1)/2)*25,rows*25-(rows-1-row)*0-row*25-12.5,r,KF[k],2.4)}).join('')}};
+const scale=(L,Rr)=>{const a=grp(L),b=Rr?grp(Rr):{h:50,s:'<rect x="24" y="4" width="48" height="44" rx="8" fill="#f2c14e"/><text x="48" y="36" text-anchor="middle" font-size="28" font-weight="700" fill="#14262b">?</text>'},H=Math.max(a.h,b.h);return`<svg viewBox="0 0 250 ${H+30}" aria-hidden="true"><g transform="translate(12 ${H-a.h})">${a.s}</g><g transform="translate(142 ${H-b.h})">${b.s}</g><path d="M8 ${H+2}H112M138 ${H+2}H242" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M60 ${H+3}V${H+12}H190V${H+3}" fill="none" stroke="currentColor" stroke-width="3"/><path d="M125 ${H+12}L113 ${H+28}H137Z" fill="currentColor"/></svg>`};
+const rank=m=>{m=m.map(r=>[...r]);let k=0;for(let c=0;c<m[0].length&&k<m.length;c++){const p=m.findIndex((r,i)=>i>=k&&Math.abs(r[c])>1e-9);if(p<0)continue;[m[k],m[p]]=[m[p],m[k]];for(let i=0;i<m.length;i++)if(i!==k){const f=m[i][c]/m[k][c];m[i]=m[i].map((v,j)=>v-f*m[k][j])}k++}return k};
+const groups=(N,t)=>{const o=[];const go=(v,l)=>{if(v.length===N){const s=v.reduce((a,c)=>a+c,0);if(s)o.push(v);return}for(let i=0;i<=l;i++)go([...v,i],l-i)};go([],t);return o};
+const fw=(b,N,side,mixed,ql,T,want=ri(0,4))=>until(()=>{const w=shuf([1,2,3,4,5,6]).slice(0,N),W=v=>v.reduce((a,c,i)=>a+c*w[i],0),G=groups(N,side),kinds=v=>v.filter(Boolean).length,dis=(u,v)=>u.every((c,i)=>!c||!v[i]);
+const L0=pick(G),eqs=[];for(let t=0;t<80&&eqs.length<N-1;t++){const u=pick(G),v=pick(G);if(!dis(u,v)||W(u)!==W(v)||(!mixed&&(kinds(u)>1||kinds(v)>1)))continue;const d=u.map((c,i)=>c-v[i]);if(rank([...eqs.map(e=>e.d),d])===eqs.length+1)eqs.push({u,v,d})}
+if(eqs.length<N-1||(mixed&&!eqs.some(e=>kinds(e.u)>1||kinds(e.v)>1)))return;const g=(a,c)=>c?g(c,a%c):a,k=w.reduce(g);
+const Q=pick(groups(N,ql).filter(v=>v.reduce((a,c)=>a+c)>=Math.min(2,ql))),A=groups(N,6).filter(v=>dis(Q,v)),ok=A.filter(v=>W(v)===W(Q));if(!ok.length||eqs.some(e=>[e.u,e.v].some(x=>x.join()===Q.join())))return;const ans=pick(ok),d=Q.map((c,i)=>c-ans[i]);if(N>2&&eqs.some(e=>rank([e.d,d])<2))return;
+// The answer must not be the option most like the others, so its place in that ranking is drawn at random.
+const pool=A.filter(v=>W(v)!==W(Q)&&(N<3||Math.abs(W(v)-W(Q))<=Math.max(3,2*Math.min(...w))));if(pool.length<4)return;const far=(v,s)=>s.reduce((a,x)=>a+x.reduce((n,c,i)=>n+Math.abs(c-v[i]),0),0);let wr;
+for(let t=0;t<60&&!wr;t++){const s=shuf(pool).slice(0,4),all=[ans,...s],d=all.map(v=>far(v,all)),less=d.filter(x=>x<d[0]).length,tie=d.filter(x=>x===d[0]).length;if(less+ri(0,tie-1)===want)wr=s}if(!wr)return;const op=v=>{const x=grp(v);return`<svg viewBox="0 0 96 56" aria-hidden="true"><g transform="translate(0 ${(56-x.h)/2})">${x.s}</g></svg>`};
+const nm=KS.slice(0,N).map((s,i)=>`${s} ${w[i]/k}`).join(', ');return mc('The scales balance. What goes in place of the question mark?',`<div class="scales">${eqs.map(e=>scale(e.u,e.v)).join('')}${scale(Q,null)}</div>`,b,T,op(ans),wr.map(op),`These weights make every scale balance: ${nm}. The left side of the last scale weighs ${W(Q)/k}, and only one answer weighs the same.`,'fig')});
+
+const INFO={
+bd:{n:'Block patterns',ix:'vs',lim:2,min:6,how:'Copy each pattern with tiles, as fast as you can. Pick a tile, then tap a square to place it. A pattern ends by itself the moment it is right. Faster answers score higher.'},
+sim:{n:'Shared ideas',ix:'vc',lim:3,min:4,how:'You see two words and choose what they have in common. Several answers can sound true. Pick the one that names the most important thing they share.'},
+fwd:{n:'Digits forward',ix:'wm',min:3,how:'Digits appear one at a time, one per second. Then enter them in the same order. Lists get longer until you miss two of the same length. Do it in your head, without writing.'},
+mr:{n:'Matrix puzzles',ix:'fr',lim:3,min:8,how:'Find the tile that completes each pattern. They start easy and get hard. You have up to 90 seconds each, and there is no bonus for speed here.'},
+dsm:{n:'Symbol matching',ix:'ps',min:2,how:'Each number has three symbols. When a symbol appears, choose the number it belongs to. Do as many as you can in 90 seconds.'},
+voc:{n:'Word meanings',ix:'vc',lim:4,min:3,how:'Choose the answer closest in meaning to each word. The last ones are rare words that most people don’t know. Go with a hunch if you have one. Otherwise “Don’t know” scores the same as a blind guess.'},
+vp:{n:'Shape puzzles',ix:'vs',lim:3,min:5,how:'Choose the three pieces that fit together to make the shape. You may turn pieces in your mind, but not flip them over.'},
+bwd:{n:'Digits backward',ix:'wm',min:3,how:'Like before, but enter the digits in reverse. If you see 7, 2, 5 you enter 5, 2, 7. Do it in your head, without writing.'},
+fw:{n:'Balance puzzles',ix:'fr',lim:3,min:6,how:'Every scale you see is balanced. Use the scales to work out what each shape weighs compared with the others, then choose what balances the last one.'},
+ss:{n:'Symbol search',ix:'ps',min:2,how:'Is either gold symbol in the white row? Answer yes or no as fast as you can for 90 seconds. Wrong answers cost a point.'}};
+const ORDER=['bd','sim','fwd','mr','dsm','voc','vp','bwd','fw','ss'];
+const MR=[0,0,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9],MB=[-2.4,-2.1,-1.8,-1.4,-1.1,-.8,-.6,-.3,0,.3,.5,.8,1,1.3,1.6,1.9,2.2,2.6];
+const VB=[[-2.2,3,4,0],[-1.8,3,4,0],[-1.3,4,4,0],[-.8,4,4,1],[-.4,4,4,1],[0,4,4,1],[.4,5,4,1],[.8,5,4,1],[1.2,5,4,1],[1.6,5,5,1],[2,5,5,1],[2.4,5,5,1]];
+const FB=[[-2.4,2,3,0,3],[-2,2,4,0,4],[-1.6,2,5,0,4],[-1.1,3,3,0,1],[-.7,3,4,0,2],[-.3,3,4,0,2],[.1,3,4,0,3],[.5,3,3,1,2],[.8,3,4,1,2],[1.1,3,4,1,3],[1.4,3,4,1,3],[1.8,4,3,1,2],[2.2,4,4,1,2],[2.6,4,4,1,3]];
+// item 0 of each list is a practice item that does not count
+// form 0 or 1 picks the word set, so a second attempt never repeats the words of the first
+function build(seed,form=0){const at=k=>{R=E.rng((seed^k*7919)>>>0)};const o={};
+at(1);o.bd=[bd([2,1,1]),...BDS.map(bd)];
+at(2);o.sim=[mc(SQ,`<div class="pair">${word('Shirt')}${word('Hat')}</div>`,0,0,'Both are things you wear',['Both have sleeves','Both go on your head','Both are made of paper'],'Clothing is the main thing they share. Sleeves belong only to the shirt.'),...SIM.map(([b,...w],i)=>sim(b,w[(form+i)%2]))];
+at(3);o.mr=[E.one('P1',0,seed+5),...MR.map((g,i)=>E.one('P'+g,MB[i],seed*3+i*101+7))].map(q=>({...q,T:90}));
+at(4);o.voc=[mc(VQ,word('Rapid'),0,0,'fast',['wet','angry','quiet'],'“Rapid” means fast.'),...VOC.map(([b,...w],i)=>voc(b,w[(form+i)%2]))];
+at(5);o.vp=[vp(-2.5,3,4,0,0),...VB.map(([b,W,H,t],i)=>vp(b,W,H,t,i<6?35:50))];
+at(6);o.fw=[fw(-2.5,2,3,0,3,0),...FB.map(([b,N,s,m,q],i)=>fw(b,N,s,m,q,i<7?30:i<11?45:60))];
+return o}
+
+// ---------- Scoring ----------
+// Published mean and SD: TestMyBrain samples, n = 36,000 (symbol matching), 9,858 (forward), 6,269 (backward)
+const NORM={dsm:[51.87,12.2],fwd:[6.43,1.58],bwd:[5.33,1.58],ss:[33,8]};
+// Model-based centre and spread of each item subtest, from simulated adults (tests/iq-check.js repeats the simulation)
+const CAL={mr:[0,.78],voc:[0,.85],sim:[0,.76],vp:[0,.765],fw:[0,.795],bd:[0,.322],quick:[0,.87]};
+// Mean WAIS-IV scaled score by age, where ages 20 to 34 average 10 (Miller et al., 2009)
+const AGES=['16 to 17','18 to 19','20 to 24','25 to 29','30 to 34','35 to 44','45 to 54','55 to 64','65 to 69','70 to 74','75 or over'];
+const AGE={voc:[9,9,9,10,10,11,11,11,11,10,10],sim:[9,10,10,10,10,10,10,10,10,10,9],bd:[10,10,10,10,10,9,9,8,7,7,6],mr:[10,10,10,10,10,10,9,8,7,6,6],vp:[11,11,11,10,10,10,9,8,8,7,7],fwd:[10,10,10,10,10,10,9,9,9,9,9],bwd:[10,10,10,10,10,10,10,9,9,9,9],dsm:[10,10,10,10,10,9,9,8,7,6,5],ss:[10,10,10,10,10,10,9,8,7,7,6]};
+AGE.fw=AGE.mr.map(x=>10+(x-10)*.6);
+const ageZ=(k,a)=>(AGE[k][a]-10)/3,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const right=(q,r)=>!!r&&(q.kind==='bd'?r.v===q.goal.join(''):r.v===q.a);
+const blank=r=>r.v===-1||r.v==='';
+const SL={mr:1,voc:1.45,sim:1.1,vp:1.1,fw:1.3};
+const est=(k,items,rs)=>E.estimate(rs.map((r,i)=>{const q=items[i];return{b:q.b,s:SL[k],c:q.c||1/q.o.length,x:blank(r)?null:+right(q,r)}})).z;
+// block patterns are scored on time: how fast compared with expected, with a fixed penalty for unsolved ones
+const bdz=(items,rs)=>items.reduce((a,q,i)=>{const r=rs[i],s=right(q,r)?Math.max(q.t*.3,r.ms/1000):q.T*2;return a+Math.log(q.t/s)},0)/items.length;
+const rawZ=(k,items,d)=>{if(k==='bd')return(bdz(items,d.r)-CAL.bd[0])/CAL.bd[1];if(CAL[k])return(est(k,items,d.r)-CAL[k][0])/CAL[k][1];const v=k==='ss'?d.ok-d.bad:k==='dsm'?d.ok:d.span;return(v-NORM[k][0])/NORM[k][1]};
+const IX={vc:['Verbal understanding',['sim','voc'],[1,1],.52],vs:['Visual spatial',['bd','vp'],[1,1],.54],fr:['Fluid reasoning',['mr','fw'],[1,1],.45],wm:['Working memory',['fwd','bwd'],[1,1],.49],ps:['Processing speed',['dsm','ss'],[2,1],.69]};
+// Correlations between the five area scores as this test measures them, so the total keeps a spread of 15
+const COR={vcvs:.44,vcfr:.45,vcwm:.43,vcps:.35,vsfr:.47,vswm:.44,vsps:.37,frwm:.46,frps:.37,wmps:.35},WT={vc:2,vs:1,fr:2,wm:1,ps:1};
+const comp=(ks,z)=>{let s=0,v=0;ks.forEach((a,i)=>{s+=WT[a]*z[a];v+=WT[a]**2;ks.slice(i+1).forEach(b=>v+=2*WT[a]*WT[b]*COR[a+b])});return s/Math.sqrt(v)};
+const IQ=z=>Math.round(cl(100+15*z,55,145));
+// 90% range. rel is the simulated correlation between the score and true ability. Five more points of spread are added
+// because the difficulties and some averages are estimates. The range leans toward 100, as true scores do.
+const REL={full:.95,quick:.81},range90=(iq,k)=>{const c=100+(iq-100)*REL[k],h=1.645*Math.hypot(15*Math.sqrt(1-REL[k]**2),5);return{lo:Math.round(c-h),hi:Math.round(c+h)}};
+function score(items,done,age,eng){const sub={},z={};for(const k of ORDER){const x=cl(rawZ(k,(items[k]||[]).slice(1),done[k])-ageZ(k,age),-3,3);sub[k]={z:x,s:cl(Math.round(10+3*x),1,19)}}
+for(const k in IX){const [,t,w,r]=IX[k];z[k]=(w[0]*sub[t[0]].z+w[1]*sub[t[1]].z)/Math.sqrt(w[0]**2+w[1]**2+2*w[0]*w[1]*r)}
+const f=comp(['vc','vs','fr','wm','ps'],z),n=comp(['vs','fr','wm','ps'],z),iq=IQ(eng?f:n);return{iq,full:IQ(f),nv:IQ(n),ix:Object.fromEntries(Object.keys(IX).map(k=>[k,IQ(z[k])])),sub,...range90(iq,'full')}}
+// quick test: 26 puzzles, backward digits and symbol matching
+function quick(qs,ans,span,dsm,age,skip){const r=cl((E.ability(qs,ans,skip).z-CAL.quick[0])/CAL.quick[1]-ageZ('mr',age),-3,3),M=cl((span-NORM.bwd[0])/NORM.bwd[1]-ageZ('bwd',age),-3,3),V=cl((dsm-NORM.dsm[0])/NORM.dsm[1]-ageZ('dsm',age),-3,3),iq=IQ((.72*r+.14*M+.14*V)/.85);return{iq,...range90(iq,'quick'),reason:IQ(r),memory:IQ(M),speed:IQ(V),span}}
+return{quick,right,blank,SL,build,score,INFO,ORDER,IX,AGES,ageZ,NORM,CAL,board,face,est,bdz,SIM,VOC,comp}})();
+
+</script>
+
+<script>{
+const $=i=>document.getElementById(i),TOTAL=990000,KEY='iqeq.iq.run',HIST='iqeq.iq.tries',PREF='iqeq.iq.pref',LATEST='iqeq.iq',LET='ABCDEF',KINDS=['Patterns','Numbers','Logic','Spatial'],B=Battery;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const words=ms=>{const s=Math.round(ms/1000);return s<60?s+' s':Math.floor(s/60)+' min '+s%60+' s'};
+const ES=Engine.S,sh=Engine.shape,P=(d,w=8)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const icon={Patterns:ES(sh('square',30,30,26,2)+sh('circle',72,30,22,0,6)+sh('circle',30,72,22,0,6)+sh('square',72,72,26,1)),Numbers:ES('<path d="M10 88V64H34V88ZM40 88V42H64V88ZM70 88V12H94V88Z" fill="currentColor"/>'),Logic:ES(P('M22 24H50V76H80M50 50H80',7)+sh('circle',18,24,14,2)+sh('circle',82,50,14,1)+sh('circle',82,78,14,1)),Spatial:ES('<path d="M50 6L90 28L50 50L10 28Z" fill="var(--gold)" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M10 28L50 50V94L10 72Z" fill="currentColor"/><path d="M90 28L50 50V94L90 72Z" fill="var(--mid)" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>'),
+bd:ES('<path d="M10 10H50V50H10Z" fill="var(--gold)"/><path d="M50 10H90L50 50ZM10 50H50L10 90Z" fill="currentColor"/><path d="M50 50H90V90H50Z" fill="var(--mid)"/>'),sim:ES(sh('circle',36,50,30,0,7)+sh('circle',64,50,30,0,7)+'<path d="M50 26A30 30 0 0 1 50 74A30 30 0 0 1 50 26Z" fill="var(--gold)"/>'),fwd:ES(P('M12 50H84M62 26L86 50L62 74')),bwd:ES(P('M88 50H16M38 26L14 50L38 74')),dsm:ES('<path d="M58 6L18 56H46L40 94L82 40H54Z" fill="var(--gold)" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>'),voc:ES(P('M14 84L38 16L62 84M22 62H54M72 84V50M72 66A14 16 0 1 1 72 68')),vp:ES('<path d="M10 10H60V34H34V60H10Z" fill="currentColor"/><path d="M66 10H90V90H66V66H40V40H66Z" fill="var(--gold)"/><path d="M10 66H34V72H60V90H10Z" fill="var(--mid)"/>'),fw:ES(P('M50 16V84M30 86H70M14 30H86',6)+'<path d="M4 58A16 16 0 0 0 36 58ZM64 58A16 16 0 0 0 96 58Z" fill="var(--gold)"/>'+P('M20 30L6 58M20 30L34 58M80 30L66 58M80 30L94 58',4)),ss:ES(sh('circle',42,42,28,0,9)+P('M63 63L88 88',12))};icon.mr=icon.Patterns;
+const tick='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11L8 16L17 5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',cross='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>',dash='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10H16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';
+// S is the run being taken. v 3: quick test. v 4: full assessment.
+let S=null,Qs=[],Bt=null,last=0,warned=0,open=-1,filter='all',sort='order',bellStop=0,busy=false,RW=[];
+const show=v=>{for(const i of['intro','warm','ex','test','res'])$(i).hidden=i!==v;scrollTo(0,0)};
+const save=()=>S&&store.set(KEY,S);
+const load=r=>{S=r;if(S.v===4)Bt=B.build(S.seed,S.form);else Qs=Engine.build(S.seed,S.math)};
+
+// ---- start screen
+const TB=['#183a42','#f2c14e','#fff','#c9dcd9','#24505a','#e07a5f'];
+const TS=[c=>`<path d="M0 0A100 100 0 0 1 100 100H0Z" fill="${c}"/>`,c=>`<path d="M0 0H100A50 50 0 0 1 0 0Z M0 100H100A50 50 0 0 0 0 100Z" fill="${c}"/>`,c=>`<circle cx="50" cy="50" r="34" fill="${c}"/>`,c=>`<path d="M0 0H100L0 100Z" fill="${c}"/>`,c=>`<path d="M0 0H50V50H100V100H50V50H0Z" fill="${c}"/>`,c=>`<path d="M50 0L100 50L50 100L0 50Z" fill="${c}"/>`,c=>`<path d="M0 100A100 100 0 0 1 100 0V34A66 66 0 0 0 34 100Z M66 100A34 34 0 0 1 100 66V100Z" fill="${c}"/>`];
+const MT=[[0,1,0],[4,2,2],[3,5,6],[2,0,4],[5,1,3],[3,0,2],[0,2,5],[4,1,1],[1,4,6],null,[2,5,0],[0,3,5],[0,5,3],[3,2,6],[4,1,2],[5,0,0],[4,3,1],[1,0,3],[2,4,4],[0,1,6]];
+const M2=[...MT,...MT.slice(4,8),...MT.slice(0,4),...MT.slice(12,16),...MT.slice(16,20),...MT.slice(4,8),...MT.slice(0,4)];
+$('mosaic').innerHTML=M2.map((t,i)=>`<button tabindex="-1" aria-label="Turn tile" data-r="0" style="background:${t?TB[t[0]]:'#f2c14e'}">${t?`<svg viewBox="0 0 100 100" preserveAspectRatio="none">${TS[t[2]](TB[t[1]])}</svg>`:'<svg viewBox="0 0 100 100"><text x="50" y="72" text-anchor="middle" font-size="64" font-weight="700" font-family="Unbounded,sans-serif" fill="#14262b">?</text></svg>'}</button>`).join('');
+const tileEls=[...$('mosaic').children],turn=b=>{b.dataset.r=+b.dataset.r+(b===tileEls[9]?360:90);b.firstChild.style.transform=`rotate(${b.dataset.r}deg)`};
+$('mosaic').onclick=e=>{const b=e.target.closest('button');b&&turn(b)};
+const narrow=matchMedia('(max-width:760px)'),fit=()=>tileEls.forEach((t,i)=>t.hidden=narrow.matches&&i>17);narrow.addEventListener('change',fit);fit();
+if(!calm)setInterval(()=>{if(!$('intro').hidden&&!document.hidden)for(let i=0;i<2;i++)turn(tileEls[Math.floor(Math.random()*(narrow.matches?18:24))])},900);
+$('age').innerHTML='<option value="">Choose your age group</option>'+B.AGES.map((a,i)=>`<option value="${i}">${a}</option>`).join('');
+const picked=n=>document.querySelector(`[name=${n}]:checked`).value,opt=()=>{const f=picked('kind')==='full';$('oFull').hidden=!f;$('oQuick').hidden=f;$('start').textContent=f?'Start the full assessment':'Start the quick test'};
+for(const n of['k-full','k-quick'])$(n).onchange=opt;$('age').onchange=()=>$('ageE').hidden=true;
+function intro(){const r=store.get(KEY),h=store.get(HIST)||[],p=store.get(PREF),live=r&&(r.v===3||r.v===4)&&!r.end;if(p){$('age').value=p.age;$(p.eng?'e-yes':'e-no').checked=true}opt();$('resume').hidden=!live;if(live)$('resume').textContent=r.v===4?`Resume full assessment, part ${Math.min(10,r.step+1)} of 10`:'Resume quick test';
+$('past').hidden=!h.length;if(h.length)$('past').textContent=`Last attempt: IQ ${+h.at(-1).iq}, ${+h.at(-1).ok} of ${+(h.at(-1).n||26)} right.`;show('intro')}
+// alternate the word sets between attempts
+const nextForm=()=>{const f=(store.get(HIST)||[]).filter(x=>x.kind==='full').at(-1)?.form;return f===0||f===1?1-f:Math.random()<.5?0:1};
+$('start').onclick=()=>{if($('age').value===''){$('ageE').hidden=false;$('age').focus();return}
+const seed=(Math.random()*2**31)|0,age=+$('age').value,eng=picked('eng')==='1';store.set(PREF,{age,eng});
+if(picked('kind')==='full')load({v:4,seed,form:nextForm(),age,eng,mode:'test',step:0,done:{},end:0});
+else{load({v:3,seed,age,math:$('math').checked,mode:picked('mode'),part:0,done:{},i:0,left:TOTAL,end:0});const z=v=>Array(Qs.length).fill(v);Object.assign(S,{ans:z(-1),ms:z(0),flag:z(0),chk:z(0)})}save();brief()};
+$('resume').onclick=()=>{load(store.get(KEY));S.v===3&&S.part===2&&S.ms.some(Boolean)?enter():brief()};
+function countdown(then){let n=3;busy=true;const c=$('count');c.hidden=false;const step=()=>{if(!n){c.hidden=true;busy=false;then();return}c.innerHTML=`<span>${n--}</span>`;setTimeout(step,calm?250:700)};step()}
+
+// ---- part introductions
+let run=0,wTimer=0,yn=null,tap=null,col=null;
+const parts=()=>S.v===4?B.ORDER:['dsm','bwd','puz'],now=()=>S.v===4?S.step:S.part;
+const head=(t,c,f)=>{$('wt').textContent=t;$('wc').textContent=c;$('fuse').firstChild.style.transform=`scaleX(${f})`};
+const stopWarm=()=>{run++;clearInterval(wTimer);yn=tap=col=null};
+const partName=()=>`Part ${now()+1} of ${parts().length}`;
+const symHTML=t=>`<div class="sym"><div>${t.t.join('')}</div><div>${t.row.join('')}</div></div>`;
+const G9=[[0,7,10],[2,6,13],[5,8,11]],colHTML=()=>`<div class="cols">${G9.map((g,i)=>`<button data-c="${i}"><b>${i+1}</b><div>${g.map(Engine.glyph).join('')}</div></button>`).join('')}</div>`;
+function brief(){stopWarm();show('warm');const ps=parts(),p=now(),k=ps[p];head(partName(),'',0);const route=`<div class="route" aria-hidden="true">${ps.map((_,i)=>`<i class="${i<p?'d':i===p?'n':''}"></i>`).join('')}</div>`;
+const go=(h,body,b,f)=>{$('wb').innerHTML=route+`<h1>${h}</h1>${body}<button class="go" id="wg">${b}</button>`+(p&&S.v===4?'<p style="color:#e2ecea">Take a break here if you need one. No clock is running.</p>':'');$('wg').onclick=f;$('wg').focus({preventScroll:true})};
+if(k==='puz')return go('26 puzzles, 16½ minutes','<p>That is about 38 seconds each. They get harder as you go, and hardly anyone solves them all. Skip one if you’re stuck and come back later. If you have a hunch, go with it. If you have no idea, a blank and a wild guess score the same on average.</p>','Start the puzzles',()=>countdown(enter));
+const I=B.INFO[k],lead=`<p>${I.how}</p>`,g=Engine.glyph;
+if(k==='dsm')return go(I.n,lead+`<div id="probe">${g(6)}</div>${colHTML()}<p>Try it: which number does the gold symbol belong to? Keys 1, 2 and 3 work too.</p>`,'Start the 90 seconds',()=>countdown(()=>dsm(d=>next(k,d)))),$('wb').querySelector('.cols').onclick=e=>{const b=e.target.closest('button');if(b)$('wb').querySelector('.cols+p').textContent=b.dataset.c==='1'?'Right. The plus sign is in column 2.':'Not that one. Look for the plus sign in the columns.'};
+if(k==='ss')return go(I.n,lead+symHTML({t:[g(0),g(6)],row:[g(3),g(9),g(6),g(12),g(1)]})+'<p>Here the answer is yes, because the plus sign is in both.</p>','Start the 90 seconds',()=>countdown(()=>search(d=>next(k,d))));
+if(k==='fwd'||k==='bwd')return go(I.n,lead,'Start',()=>countdown(()=>span(k==='bwd',d=>next(k,d))));
+const D=S.done[k],n=D?D.r.length:0;go(I.n,lead+`<ul class="facts"><li>${Bt[k].length-1} questions</li><li>About ${I.min} minutes</li><li>One practice question first</li></ul><p>This part ends early if you miss ${I.lim} in a row. That’s normal, and it happens to almost everyone.</p>`,n?`Continue at question ${n+1}`:'Start',()=>{D||(S.done[k]={r:[],s:0});show('ex');item()})}
+function next(k,d){S.done[k]=d;if(S.v===4){S.step++;save();S.step===B.ORDER.length?finish():brief()}else{S.part++;save();brief()}}
+const timed=(secs,done)=>{const me=run,end=performance.now()+secs*1000,t=()=>{const l=end-performance.now();head(partName(),mmss(Math.max(0,Math.ceil(l/1000)*1000)),Math.max(0,l/secs/1000));if(l<=0&&me===run)done()};t();wTimer=setInterval(t,100)};
+// ---- speed: 90 seconds, nine symbols, three answers
+function dsm(done){stopWarm();const d={ok:0,bad:0,ms:0};let at=performance.now(),c,prev=-1;
+$('wb').innerHTML='<div id="probe"></div>'+colHTML()+'<p class="keys" style="color:#e2ecea">Keys: 1, 2, 3</p>';
+const nx=()=>{let i;do i=Math.floor(Math.random()*9);while(i===prev);prev=i;c=Math.floor(i/3);$('probe').innerHTML=Engine.glyph(G9[c][i%3])};nx();
+col=x=>{const n=performance.now();if(n-at<150)return;d[x===c?'ok':'bad']++;d.ms+=n-at;at=n;nx()};
+$('wb').querySelector('.cols').onpointerdown=e=>{const b=e.target.closest('button');b&&col(+b.dataset.c)};
+timed(90,()=>{stopWarm();done(d)})}
+function search(done){stopWarm();const d={ok:0,bad:0,ms:0};let t,at=performance.now();
+$('wb').innerHTML='<div id="sy"></div><div class="yn"><button data-y="0">No</button><button data-y="1">Yes</button></div><p class="keys" style="color:#e2ecea">Keys: left arrow for no, right arrow for yes</p>';
+const nx=()=>{t=Engine.trial();$('sy').innerHTML=symHTML(t)};nx();
+yn=y=>{const n=performance.now();if(n-at<150)return;d[y===t.yes?'ok':'bad']++;d.ms+=n-at;at=n;nx()};
+$('wb').querySelector('.yn').onclick=e=>{const b=e.target.closest('button');b&&yn(b.dataset.y==='1')};
+timed(90,()=>{stopWarm();done(d)})}
+// ---- memory: one digit per second, two tries per length, stops after missing both
+function span(back,done){stopWarm();const me=run,wait=ms=>new Promise(r=>setTimeout(r,ms)),log=[];let n=2,miss=0,best=0;
+const round=async()=>{if(me!==run)return;if(miss===2||n>11){stopWarm();done({span:best||1,log});return}
+const d=[];while(d.length<n){const x=1+Math.floor(Math.random()*9);if(x!==d.at(-1)&&(n>9||!d.includes(x)))d.push(x)}
+head(partName(),`${n} digits`,0);$('wb').innerHTML='<p>Watch</p><div id="dig" class="num" aria-live="assertive"></div>';await wait(700);
+for(const x of d){if(me!==run)return;$('dig').textContent=x;await wait(850);if(me!==run)return;$('dig').textContent='';await wait(150)}
+const want=(back?[...d].reverse():d).join(''),t0=performance.now();let got='';
+$('wb').innerHTML=`<p>${back?'Now enter them backward, last one first':'Now enter them in the same order'}</p><div id="got"></div><div class="pad9">`+[1,2,3,4,5,6,7,8,9].map(x=>`<button data-d="${x}">${x}</button>`).join('')+'<button class="u" data-d="u">Undo</button><button class="go" data-d="ok">Done</button></div>';
+const draw=()=>{$('got').innerHTML=d.map((_,i)=>`<span class="${got[i]?'on':''}">${got[i]||''}</span>`).join('');$('wb').querySelector('[data-d=ok]').disabled=got.length<n};draw();
+tap=x=>{if(me!==run)return;if(x==='u')got=got.slice(0,-1);else if(x==='ok'){if(got.length<n)return;tap=null;const ok=got===want;log.push({n,ok,ms:performance.now()-t0});if(ok){best=n;n++;miss=0}else miss++;if(S.mode==='practice'){$('wb').innerHTML=`<h1>${ok?'Right':'Not quite'}</h1><p>The answer was ${[...want].join(', ')}.</p>`;setTimeout(round,1700)}else round();return}else if(got.length<n)got+=x;draw()};
+$('wb').querySelector('.pad9').onclick=e=>{const b=e.target.closest('button');b&&tap&&tap(b.dataset.d)}};round()}
+$('wq').onclick=()=>{stopWarm();save();S=null;intro()};
+
+// ---- full assessment questions: one at a time, own clock, no going back
+let X=null;
+const cur=()=>B.ORDER[S.step],missed=k=>{const r=S.done[k].r,m=B.INFO[k].lim;return r.length>=m&&r.slice(-m).every((x,i)=>!B.right(Bt[k][r.length-m+i+1],x))};
+function item(){const k=cur(),D=S.done[k],i=D.r.length;if(D.s&&(i>=Bt[k].length-1||missed(k))){X=null;S.step++;save();S.step===B.ORDER.length?finish():brief();return}
+const q=D.s?Bt[k][i+1]:Bt[k][0];X={k,q,smp:!D.s,sel:q.kind==='vp'?[]:q.kind==='bd'?Array(q.n*q.n).fill(0):-1,pal:1,t0:performance.now(),fb:0};
+$('x1').textContent=`${partName()}, ${B.INFO[k].n}`;$('x2').textContent=X.smp?'Practice question':`Question ${i+1} of ${Bt[k].length-1}`;$('x3').textContent=X.smp?'':'Time for this one';
+$('xp').innerHTML=(X.smp?'<span class="sample">Practice, doesn’t count</span>':'')+`<h2 tabindex="-1">${q.q}</h2>${q.fig}`;$('xk').textContent=q.kind==='bd'?'Keys: 1 to 6 pick a tile':q.kind==='vp'?'Keys: A to F, Enter':`Keys: A to ${LET[q.o.length-1]}, Enter`;
+const s=$('xs');s.style.animation='none';s.offsetWidth;s.style.animation='';xside();xclock();$('xp').querySelector('h2').focus({preventScroll:true});scrollTo(0,0);save()}
+function xside(){const {q,sel,fb}=X;$('xn').hidden=X.smp;let ready;
+if(q.kind==='bd'){ready=false;const c=`grid-template-columns:repeat(${q.n},1fr)`;$('xo').innerHTML=`<div id="brd">${B.board(sel,q.n,1)}<div style="${c}">${sel.map((_,i)=>`<button data-cell="${i}" aria-label="Square ${i+1}"></button>`).join('')}</div></div><div class="pal">${[1,2,3,4,5,6].map(f=>`<button data-pal="${f}" aria-pressed="${X.pal===f}" aria-label="Tile ${f}"><svg viewBox="0 0 1 1">${B.face(f)}</svg></button>`).join('')}</div>`}
+else if(q.kind==='vp'){ready=sel.length===3;$('xo').innerHTML=vpHTML(q,sel,fb)}
+else{ready=sel>=0;$('xo').innerHTML=optHTML(q,sel,fb,'button')}
+if(fb)$('xo').innerHTML+=`<div id="fb" role="status"><b>${fb===1?'Right':'Not quite'}</b>${q.why}</div>`;
+$('xg').hidden=q.kind==='bd'&&!fb;$('xg').textContent=fb?'Start the real questions':'Confirm';$('xg').disabled=!ready&&!fb}
+const vpHTML=(q,sel,rev,tag='button')=>{const key=q.a.split(',').map(Number);return`<div class="opts fig vp">${q.o.map((o,j)=>{const s=sel.includes(j),k=key.includes(j),c=rev?(k?'good':s?'bad':''):s?'sel':'',b=rev&&(k||s)?`<em>${k?(s?'Yours':'Answer'):'Yours'}</em>`:'';return`<${tag} data-o="${j}" class="${c}" ${tag==='button'?`aria-pressed="${s}" aria-label="Piece ${LET[j]}" ${rev?'disabled':''}`:''}><i>${LET[j]}</i>${o}${b}</${tag}>`}).join('')}</div>`};
+function xpick(j){if(!X||X.fb||X.q.kind==='bd'||j>=X.q.o.length)return;if(X.q.kind==='vp'){const s=X.sel;s.includes(j)?s.splice(s.indexOf(j),1):s.length<3&&s.push(j)}else X.sel=X.sel===j?-1:j;xside();$('xo').querySelector(`[data-o="${j}"]`)?.focus({preventScroll:true})}
+const value=()=>X.q.kind==='vp'?(X.sel.length===3?[...X.sel].sort().join():''):X.q.kind==='bd'?X.sel.join(''):X.sel;
+function commit(blank){const D=S.done[X.k],r={v:blank?-1:value(),ms:Math.min(performance.now()-X.t0,X.q.T?X.q.T*1000:1e9)};
+if(X.smp){if(X.fb){D.s=1;item()}else{X.fb=B.right(X.q,r)?1:2;xside();$('xg').focus({preventScroll:true});$('fb').scrollIntoView({block:'center'})}return}
+D.r.push(r);save();item()}
+$('xg').onclick=()=>commit();$('xn').onclick=()=>commit(true);$('xq').onclick=()=>ask('quit');
+$('xo').onclick=e=>{const b=e.target.closest('button');if(!b||!X)return;if(b.dataset.o)xpick(+b.dataset.o);else if(b.dataset.pal){X.pal=+b.dataset.pal;xside()}else if(b.dataset.cell&&!X.fb){const c=+b.dataset.cell;X.sel[c]=X.pal;xside();if(X.sel.join()===X.q.goal.join())commit()}};
+function xclock(){if(!X||$('ex').hidden)return;if(X.smp){$('x4').textContent='';$('x5').style.transform='scaleX(1)';return}const l=X.q.T*1000-(performance.now()-X.t0);$('x4').textContent=mmss(Math.max(0,Math.ceil(l/1000)*1000));$('x5').style.transform=`scaleX(${Math.max(0,l/X.q.T/1000)})`;if(l<=0){if($('dlg').open)$('dlg').close();commit()}}
+setInterval(xclock,100);
+
+// ---- quick test puzzles
+function enter(){show('test');warned=S.left<=60000?2:S.left<=300000?1:0;last=performance.now();question()}
+const paused=()=>!S||S.v===4||S.end||busy||$('test').hidden||(S.mode==='practice'&&S.chk[S.i]);
+function clock(){const n=performance.now(),d=Math.min(n-last,90000);last=n;if(paused())return;const t=Math.min(d,S.left);S.ms[S.i]+=t;S.left-=t;
+$('left').textContent=mmss(S.left);$('qt').textContent=mmss(S.ms[S.i]);$('left').classList.toggle('low',S.left<=300000);
+if(S.left<=300000&&warned<1){warned=1;$('live').textContent='Five minutes left'}if(S.left<=60000&&warned<2){warned=2;$('live').textContent='One minute left'}
+if(S.left<=0)finish()}
+setInterval(clock,200);setInterval(()=>{if(!paused())save()},2000);addEventListener('pagehide',()=>{clock();if(S&&!S.end)save()});
+const optHTML=(q,sel,rev,tag)=>`<div class="opts ${q.type}">${q.o.map((o,j)=>{const c=[rev&&j===q.a?'good':rev&&j===sel?'bad':'',!rev&&j===sel?'sel':''].join(' ');const b=rev?(j===q.a?`<em>${j===sel?(q.type==='fig'?'Yours':'Your answer'):'Answer'}</em>`:j===sel?'<em>Yours</em>':''):'';return tag==='button'?`<button data-o="${j}" class="${c}" aria-pressed="${j===sel}" ${rev?'disabled':''} ${q.type==='fig'?`aria-label="Option ${LET[j]}"`:''}><i>${LET[j]}</i>${q.type==='fig'?o:`<span>${o}</span>`}${b}</button>`:`<div class="${c}"><i>${LET[j]}</i>${q.type==='fig'?o:`<span>${o}</span>`}${b}</div>`}).join('')}</div>`;
+function nav(){$('nav').innerHTML=Qs.map((q,i)=>{const d=S.ans[i]>=0,r=S.mode==='practice'&&S.chk[i];return`<button data-i="${i}" class="${[r?(S.ans[i]===q.a?'ok':'no'):d?'done':'',S.flag[i]?'flag':'',i===S.i?'now':''].join(' ')}" aria-label="Question ${i+1}${d?', answered':''}${S.flag[i]?', flagged':''}" ${i===S.i?'aria-current="step"':''}>${i+1}</button>`}).join('')}
+function side(){const q=Qs[S.i],a=S.ans[S.i],rev=S.mode==='practice'&&S.chk[S.i],ok=a===q.a;$('side').innerHTML=optHTML(q,a,rev,'button')+(rev?`<div id="fb" class="${ok?'':'no'}" role="status"><b>${ok?'Right':'Wrong. The answer is '+LET[q.a]}, in ${words(S.ms[S.i])}</b>${q.why}</div>`:'');
+const lastQ=S.i===Qs.length-1;$('next').textContent=S.mode==='practice'&&!rev&&a>=0?'Check':a<0&&!lastQ?'Skip':lastQ?'Finish':'Next';$('back').disabled=!S.i;$('mark').setAttribute('aria-pressed',!!S.flag[S.i]);nav()}
+function question(){const q=Qs[S.i];$('topic').textContent=q.k;$('pos').textContent=`Question ${S.i+1} of ${Qs.length}`;$('left').textContent=mmss(S.left);$('qt').textContent=mmss(S.ms[S.i]);
+$('puz').innerHTML=`<h2 tabindex="-1">${q.q}</h2>${q.fig}`;side();const s=$('stage');s.style.animation='none';s.offsetWidth;s.style.animation='';$('puz').firstChild.focus({preventScroll:true});scrollTo(0,0);save()}
+const goTo=i=>{if(i<0||i>=Qs.length)return;clock();S.i=i;question()};
+const choose=j=>{if(j>=Qs[S.i].o.length||(S.mode==='practice'&&S.chk[S.i]))return;S.ans[S.i]=S.ans[S.i]===j?-1:j;side();save();$('side').querySelector(`[data-o="${j}"]`)?.focus({preventScroll:true})};
+function forward(){clock();if(S.end)return;if(S.mode==='practice'&&S.ans[S.i]>=0&&!S.chk[S.i]){S.chk[S.i]=1;side();save();$('fb').scrollIntoView({block:'nearest'});$('next').focus({preventScroll:true});return}if(S.i<Qs.length-1)goTo(S.i+1);else ask('end')}
+let act='end';function ask(k){act=k;const f4=S.v===4,n=f4?0:S.ans.filter(a=>a<0).length,f=f4?0:S.flag.filter(Boolean).length;
+$('dh').textContent=k==='end'?'Finish the test?':'Leave the test?';$('dp').textContent=k==='end'?(n?`${n} ${n===1?'question has':'questions have'} no answer. Each will score like a blind guess. `:'You answered every question. ')+(f?`You flagged ${f}. `:'')+`You still have ${mmss(S.left)}.`:f4?'Finished questions are saved in this browser. You can come back and carry on with this part. The clock on this question keeps running while this box is open.':'Your progress is saved in this browser, and the clock stops until you come back.';$('dy').textContent=k==='end'?'See my result':'Leave';$('dlg').showModal()}
+$('dy').onclick=()=>{$('dlg').close();if(act==='end')finish();else{clock();save();S=X=null;intro()}};$('dn').onclick=()=>$('dlg').close();
+$('nav').onclick=e=>{const b=e.target.closest('[data-i]');b&&goTo(+b.dataset.i)};$('side').onclick=e=>{const b=e.target.closest('[data-o]');b&&choose(+b.dataset.o)};
+$('next').onclick=forward;$('back').onclick=()=>goTo(S.i-1);$('quit').onclick=()=>ask('quit');$('mark').onclick=()=>{S.flag[S.i]^=1;side();save()};
+addEventListener('keydown',e=>{if(busy||$('dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase(),j=k.length===1?LET.indexOf(k):-1,d=/^[1-9]$/.test(e.key)?+e.key:0;
+if(!$('warm').hidden){if(yn&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.repeat){e.preventDefault();yn(e.key==='ArrowRight')}else if(col&&d&&d<4&&!e.repeat){e.preventDefault();col(d-1)}else if(tap){const x=d?e.key:e.key==='Backspace'?'u':e.key==='Enter'?'ok':'';if(x){e.preventDefault();tap(x)}}return}
+if(!$('ex').hidden&&X){if(X.q.kind==='bd'){if(d&&d<7){X.pal=d;xside()}else if(e.key==='Enter'&&X.fb&&!e.target.closest('.bar')){e.preventDefault();commit()}return}
+if(j>=0||(d&&d<7)){e.preventDefault();xpick(j>=0?j:d-1)}else if(e.key==='Enter'&&!e.target.closest('.bar,[data-o]:not(.sel)')){e.preventDefault();if(!$('xg').disabled)commit()}return}
+if($('test').hidden)return;if(j>=0){e.preventDefault();choose(j)}else if(d&&d<7)choose(d-1);else if(e.key==='ArrowRight')goTo(S.i+1);else if(e.key==='ArrowLeft')goTo(S.i-1);else if(e.key==='Enter'&&!e.target.closest('.bar,#nav,[data-o]:not(.sel)')){e.preventDefault();forward()}});
+
+// ---- results: every kind of run becomes the same rows and score
+const quickState=(q,a)=>a<0?'sk':a===q.a?'ok':'no';
+function rowsOf(){if(S.v!==4)return Qs.map((q,i)=>({q,k:q.k,a:S.ans[i],ms:S.ms[i],T:q.t,st:quickState(q,S.ans[i])}));
+return B.ORDER.filter(k=>Bt[k]).flatMap(k=>S.done[k].r.map((r,i)=>{const q=Bt[k][i+1];return{q,k:B.INFO[k].n,key:k,a:r.v,ms:r.ms,T:q.T,st:B.right(q,r)?'ok':r.v===-1||r.v===''?'sk':'no'}}))}
+// puzzles the clock ran out on before they were opened are left out, not marked wrong
+const unseen=()=>S.ms.map((m,i)=>S.left<=0&&!m&&S.ans[i]<0);
+const result=()=>S.v===4?B.score(Bt,S.done,S.age,S.eng):B.quick(Qs,S.ans,S.done.bwd.span,S.done.dsm.ok,S.age,unseen());
+// the latest result, for the other pages on this site
+const share=r=>{const f=S.v===4;store.set(LATEST,{v:1,t:S.end,kind:f?'full':'quick',mode:S.mode,iq:r.iq,lo:r.lo,hi:r.hi,areas:f?{verbal:r.ix.vc,visual:r.ix.vs,reasoning:r.ix.fr,memory:r.ix.wm,speed:r.ix.ps}:{verbal:null,visual:null,reasoning:r.reason,memory:r.memory,speed:r.speed},parts:f?Object.fromEntries(B.ORDER.map(k=>[k,r.sub[k].s])):null})};
+function finish(){if(S.end)return;S.end=Date.now();if($('dlg').open)$('dlg').close();const r=result(),rw=rowsOf(),h=store.get(HIST)||[];h.push({t:S.end,iq:r.iq,ok:rw.filter(x=>x.st==='ok').length,n:rw.length,ms:rw.reduce((a,x)=>a+x.ms,0),mode:S.mode,kind:S.v===4?'full':'quick',form:S.form});share(r);store.set(HIST,h.slice(-20));save();results(true)}
+const avg=a=>a.length?a.reduce((x,y)=>x+y)/a.length:0,LK={wais:['WAIS-5 overview','https://www.pearsonassessments.com/content/dam/school/global/clinical/us/assets/wais-5/wais-5-overview-brochure.pdf'],tmb:['TestMyBrain averages','https://pmc.ncbi.nlm.nih.gov/articles/PMC8922997/table/T3'],age:['WAIS-IV scores by age','https://archive.legmt.gov/content/Committees/Interim/2023-2024/Children-Families/CFHHS_Meetings/2023_Nov_16/6g_Miller-2009-Changes-in-intellectual-functioning.pdf'],prac:['practice effects','https://www.gwern.net/doc/iq/2018-scharfen.pdf'],sex:['gender and the German WAIS-IV','https://www.researchgate.net/publication/315892088_Sex_differences_in_cognitive_abilities_Analyses_for_the_German_WAIS-IV'],wisc:['gender and the WISC-V','https://mdpi.com/2079-3200/12/11/107'],pace:['pace and IQ, 2026','https://www.psypost.org/finishing-an-intelligence-test-first-is-not-a-sign-of-higher-iq-new-psychology-research-suggests/'],icar:['ICAR question data','https://personality-project.org/revelle/publications/condon.icar.14.pdf'],naep:['how NAEP scores blanks','https://nces.ed.gov/nationsreportcard/tdw/analysis/2000_2001/scaling_missing.aspx'],opt:['answer options and validity','https://www.mdpi.com/2079-3200/4/1/2']};
+const src=a=>`<p class="src">Based on: ${a.map(k=>`<a href="${LK[k][1]}">${LK[k][0]}</a>`).join(', ')}</p>`;
+const HOW={age:'<p>Your score compares you with people your age. Speed and visual puzzles get harder with age, while word knowledge holds up, so the same answers can mean a different IQ at 25 and at 65.</p><p>Gender isn’t asked and doesn’t change your score, because professional tests don’t use separate gender scales either. Studies disagree on overall averages for adults: some find a gap of 2 to 3 points and others find none. The clearest pattern is by area, with women usually ahead on processing speed and men on visual tasks. The children’s version shows almost no gap. Differences between individuals are far bigger than any of these.</p>'};
+const GUESS='<p>Leaving a question blank earns the same as a blind guess would on average, so careful people don’t lose out. The wrong options are built so that comparing them with each other gives little or nothing away.</p>';
+HOW.full='<p>The ten parts follow the same five areas as the WAIS-5, the leading adult IQ test. Verbal and fluid reasoning count double, as they do there. All questions here are original.</p>'+GUESS+HOW.age+'<p>Symbol matching and both digit parts are compared with published averages from 6,000 to 36,000 people. The difficulty of the other seven parts is a design estimate, checked with simulated test takers but not yet with real people. How much each question counts is modelled on a public study of reasoning questions with 97,000 people.</p><p>That is why the range is wide, and why only a supervised test with a psychologist gives an official IQ. Your second attempt uses different words and puzzles, but practice still helps.</p>'+src(['wais','tmb','icar','naep','opt','age','sex','wisc','prac']);
+HOW.quick='<p>Reasoning counts for 72%, digits backward for 14% and symbol matching for 14%. Reasoning is the ability level that best explains which puzzles you solved, given how hard each one is and the odds of a lucky guess.</p><p>Your speed on the puzzles is shown but doesn’t change your score. In a 2026 study of 1,467 adults, people who scored higher on reasoning puzzles took longer over them, not less time.</p>'+GUESS+HOW.age+'<p>The digit and symbol parts are compared with published averages from 6,000 to 36,000 people. Puzzle difficulty is a design estimate, so treat the number as a good guess. The full assessment is closer.</p>'+src(['tmb','icar','naep','opt','pace','age','sex','wisc']);
+function results(anim){show('res');RW=rowsOf();const f4=S.v===4,r=result(),pc=Engine.cdf((r.iq-100)/15)*100,ahead=Math.min(99,Math.max(1,Math.round(pc))),is=s=>RW.filter(x=>x.st===s),ok=is('ok').length,h=store.get(HIST)||[];
+const band=r.iq>=130?'Exceptional':r.iq>=120?'Well above average':r.iq>=110?'Above average':r.iq>=90?'Around average':r.iq>=80?'Below average':'Well below average';
+$('rh').textContent=f4?(S.eng?'Your estimated full scale IQ':'Your estimated nonverbal IQ'):'Your estimated IQ, quick test';$('say').textContent=`${band}. Higher than about ${ahead} in 100 people your age.`;
+$('rng').textContent=`There is about a 9 in 10 chance that your true score is between ${r.lo} and ${r.hi}.${r.iq>=135?' There are few questions hard enough to tell scores above 135 apart, so read this as “very high” and not as an exact number.':''}`+(f4?(S.eng?` Without the word parts it is ${r.nv}.`:` With the English word parts it would be ${r.full}.`):'')+(h.length>1?' You’ve taken a version of this before, and practice alone usually adds about 3 to 6 points the second time.':'')+(S.mode==='practice'?' Taken in practice mode.':'');
+const n0=performance.now(),cnt=()=>{const p=!anim||calm?1:Math.min(1,(performance.now()-n0)/1800),e=1-(1-p)**4;$('iq').textContent=Math.round(55+(r.iq-55)*e);if(p<1)requestAnimationFrame(cnt)};cnt();if(anim)setTimeout(()=>$('iq').textContent=r.iq,2000);bell(r.iq,anim&&!calm);$('bell').setAttribute('aria-label',`Bell curve of IQ scores with yours marked at ${r.iq}`);
+const ms=s=>is(s).map(x=>x.ms);$('fl').innerHTML=[['Right answers',`${ok} of ${RW.length}`],[f4?'Time on questions':'Puzzle time used',mmss(RW.reduce((a,x)=>a+x.ms,0))],['Average when right',ok?words(avg(ms('ok'))):'None'],['Average when wrong',ms('no').length?words(avg(ms('no'))):'None']].map(([a,b])=>`<div><dt>${a}</dt><dd class="num">${b}</dd></div>`).join('');
+const tr=v=>`<div class="tr"><i style="width:${Math.max(1,(v-50))}%"></i></div>`,mix=a=>$('mix').innerHTML=a.map(([k,v,t])=>`<div><strong>${k}</strong>${tr(v)}<b class="num">${v}</b><small>${t}</small></div>`).join(''),pips=a=>`<div class="pips">${a.map(x=>`<span class="${x.st}"></span>`).join('')}</div>`;
+$('ml').textContent='Each part is on the IQ scale. The line in the middle of each bar is 100, the average.';
+if(f4){mix(Object.entries(B.IX).map(([k,[n,t]])=>[n,r.ix[k],t.map(x=>`${B.INFO[x].n} ${r.sub[x].s}`).join(', ')]));$('ml').textContent+=' Under each bar are its two parts on a 1 to 19 scale, where 10 is average and 13 is better than about 84 in 100 people.';
+const best=B.ORDER.reduce((a,k)=>r.sub[k].z>r.sub[a].z?k:a);$('dt').textContent=`Your best part was ${B.INFO[best].n.toLowerCase()}`;$('dl').textContent='Scores run from 1 to 19, with 10 as the average for your age. One block per question.';$('dom').className='dom ten';
+$('dom').innerHTML=B.ORDER.map(k=>{const d=S.done[k],x=RW.filter(q=>q.key===k),t=x.length?`${x.filter(q=>q.st==='ok').length} of ${Bt[k].length-1} right, ${words(avg(x.map(q=>q.ms)))} each`:d.log?`${d.span} digits at your best`:`${d.ok} right, ${d.bad} wrong, ${(d.ms/Math.max(1,d.ok+d.bad)/1000).toFixed(1)} s each`;return`<article>${icon[k]}<h3>${B.INFO[k].n}</h3><b class="num">${r.sub[k].s}</b>${x.length?pips(x):d.log?pips(d.log.map(l=>({st:l.ok?'ok':'no'}))):''}<small>${t}</small></article>`}).join('')}
+else{const sp=S.done.dsm,sn=sp.ok+sp.bad,nr=unseen().filter(Boolean).length;mix([['Reasoning',r.reason,`${ok} of ${Qs.length} puzzles right.${nr?` You ran out of time before the last ${nr}, so ${nr===1?'it was':'they were'} left out.`:''}`],['Memory',r.memory,`You could reverse ${r.span} digits. The published average is 5.3.`],['Speed',r.speed,sn?`${sp.ok} right and ${sp.bad} wrong in 90 seconds, ${(sp.ms/sn/1000).toFixed(1)} s each. The published average is 52 right.`:'No answers in the speed round.']]);
+const D=KINDS.map(k=>{const x=RW.filter(q=>q.k===k);return{k,x,g:x.filter(q=>q.st==='ok').length}}).filter(d=>d.x.length),mx=Math.max(...D.map(d=>d.g/d.x.length)),top=D.filter(d=>d.g/d.x.length===mx);
+$('dt').textContent=!ok?'How you did in each area':top.length===1?`${top[0].k} ${/s$/.test(top[0].k)?'are':'is'} your strongest area`:'Your strengths are evenly matched';$('dl').textContent='One block per question, easiest to hardest.';$('dom').className='dom';
+$('dom').innerHTML=D.map(d=>`<article>${icon[d.k]}<h3>${d.k}</h3><b class="num">${d.g} of ${d.x.length}</b>${pips(d.x)}<small>${words(avg(d.x.map(q=>q.ms)))} per question</small></article>`).join('')}
+const top=(a,s)=>a.length?a.reduce((x,y)=>s*(y.ms-x.ms)>0?y:x):null,sl=top(RW,1),fa=top(is('ok'),-1);
+$('tl').textContent=(sl?`Question ${RW.indexOf(sl)+1} took you the longest, ${words(sl.ms)}.`:'')+(fa?` Your fastest right answer was question ${RW.indexOf(fa)+1}, in ${words(fa.ms)}.`:'')+` The thin line on each bar is the ${f4?'time limit':'expected time'}. Select a row to see the puzzle, your answer and how it works.`;
+$('how').innerHTML=f4?HOW.full:HOW.quick;
+open=-1;filter='all';sort='order';$('list').className='fresh';list();setTimeout(()=>$('list').className='',900);
+$('tries').innerHTML=h.slice(-6).reverse().map(x=>`<li><span>${new Date(+x.t).toLocaleDateString(undefined,{day:'numeric',month:'short'})}, ${x.kind==='full'?'full':'quick'}</span><span>${+x.ok} of ${+(x.n||26)}</span><b>IQ ${+x.iq}</b></li>`).join('');if(anim)$('rh').focus({preventScroll:true})}
+const detail=({q,a})=>{if(q.kind==='bd'){const g=typeof a==='string'&&a?[...a].map(Number):Array(q.n*q.n).fill(0);return`<div class="det"><div><h3>${q.q}</h3><p class="why">${q.why}</p></div><div><div class="bds"><div><b>Pattern</b>${B.board(q.goal,q.n,1)}</div><div><b>Yours</b>${B.board(g,q.n,1)}</div></div></div></div>`}
+return`<div class="det"><div><h3>${q.q}</h3>${q.fig}</div><div>${q.kind==='vp'?vpHTML(q,typeof a==='string'&&a?a.split(',').map(Number):[],1,'div'):optHTML(q,a,true,'div')}<p class="why">${q.why}</p></div></div>`};
+function list(){const c=s=>s==='all'?RW.length:RW.filter(x=>x.st===s).length,nm=S.v===4?'No answer':'Skipped';$('tools').innerHTML=[['all','All'],['ok','Right'],['no','Wrong'],['sk',nm]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${filter===k}">${l} ${c(k)}</button>`).join('')+`<button data-s aria-pressed="${sort==='slow'}">Slowest first</button>`;
+const ix=RW.map((_,i)=>i).filter(i=>filter==='all'||RW[i].st===filter);if(sort==='slow')ix.sort((a,b)=>RW[b].ms-RW[a].ms);const m=Math.max(1,...RW.map(x=>x.ms),...RW.map(x=>x.T*1000));
+$('list').innerHTML=ix.map(i=>{const x=RW[i],s=x.st;return`<button class="q-row" data-q="${i}" aria-expanded="${open===i}"><b class="num">${i+1}</b><span class="kind">${x.k}</span><strong class="${s}">${s==='ok'?tick+'Right':s==='no'?cross+'Wrong':dash+(S.v===4?'None':'Skipped')}</strong><span><u class="${s}" style="width:${(x.ms/m*100).toFixed(1)}%"></u><s style="left:${(x.T*1000/m*100).toFixed(1)}%"></s></span><span class="num">${mmss(x.ms)}</span></button>${open===i?detail(x):''}`}).join('')||'<p>No questions here.</p>'}
+$('tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('s'in b.dataset)sort=sort==='slow'?'order':'slow';else filter=b.dataset.f;open=-1;list()};
+$('list').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=+b.dataset.q;open=open===i?-1:i;list();$('list').querySelector(`[data-q="${i}"]`).focus({preventScroll:true})};
+$('again').onclick=()=>{store.del(KEY);S=null;intro()};
+$('copy').onclick=async()=>{const r=result(),t=[`Estimated IQ ${r.iq} (likely ${r.lo} to ${r.hi})`,...(S.v===4?[...Object.entries(B.IX).map(([k,[n]])=>`${n}: ${r.ix[k]}`),...B.ORDER.map(k=>`${B.INFO[k].n}: ${r.sub[k].s} (10 is average)`)]:[`Reasoning ${r.reason}, memory ${r.memory}, speed ${r.speed}`]),'',...RW.map((x,i)=>`${i+1}. ${x.k}: ${{ok:'right',no:'wrong',sk:'no answer'}[x.st]}, ${mmss(x.ms)}`)].join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy was blocked'}setTimeout(()=>$('copy').textContent='Copy results',2000)};
+
+// ---- the bell curve: each dot is a share of people, falling into place
+let bellIQ=0;function bell(iq,anim){bellIQ=iq;cancelAnimationFrame(bellStop);const cv=$('bell'),W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(2,devicePixelRatio||1);if(!W)return;cv.width=W*dp;cv.height=H*dp;const g=cv.getContext('2d');g.scale(dp,dp);
+const lo=52,hi=148,cols=W<520?33:49,step=W/cols,base=H-34,head=46,rows=Math.floor((base-head)/step),X=q=>(q-lo)/(hi-lo)*W,me=Math.min(cols-1,Math.max(0,Math.floor(X(iq)/step))),dots=[];
+for(let c=0;c<cols;c++){const q=lo+(c+.5)/cols*(hi-lo),n=Math.max(1,Math.round(rows*Math.exp(-(((q-100)/15)**2)/2)));for(let k=0;k<n;k++)dots.push([c,k,k===n-1&&c===me,(c*7919+k*104729)%1000/1000*.75+k/rows*.7])}
+const t0=performance.now(),draw=()=>{const t=anim?(performance.now()-t0)/1000:99;g.clearRect(0,0,W,H);let moving=false,mine;
+for(const d of dots){const [c,k,m,dl]=d,p=Math.min(1,Math.max(0,(t-dl)/.7));if(p<1)moving=true;const y0=base-(k+.5)*step,b=p<.8?(p/.8)**2:1-Math.sin((p-.8)/.2*Math.PI)*.04,y=y0*b-(1-b)*20,x=(c+.5)*step;if(m){mine=[x,y];continue}g.globalAlpha=c<=me?1:.38;g.fillStyle='#fff';g.beginPath();g.arc(x,y,step*.4,0,7);g.fill()}
+g.globalAlpha=1;if(mine){const [x,y]=mine;g.fillStyle='#f2c14e';g.beginPath();g.arc(x,y,step*.62,0,7);g.fill();if(!moving){g.strokeStyle='#f2c14e';g.lineWidth=2;const ty=30;g.beginPath();g.moveTo(x,y);g.lineTo(x,ty);g.stroke();g.font='700 16px Figtree,sans-serif';const s='You, '+iq,w=g.measureText(s).width,lx=Math.min(W-w-4,Math.max(4,x-w/2));g.fillText(s,lx,ty-6)}}
+g.fillStyle='#fff';g.font='600 14px Figtree,sans-serif';g.textAlign='center';for(const q of[70,85,100,115,130])g.fillText(q,X(q),H-10);g.textAlign='left';if(moving)bellStop=requestAnimationFrame(draw)};draw()}
+let bw=0;const bro=new ResizeObserver(()=>{const w=$('bell').clientWidth;if(w&&bw&&w!==bw&&!$('res').hidden)bell(bellIQ,false);if(w)bw=w});bro.observe($('bell'));
+
+
+const boot=d=>{const ok=r=>r&&[3,4].includes(r.v),hot=ok(d),r=hot?d:[store.get(KEY)].find(x=>ok(x)&&x.end);if(r&&r.end){load(r);results(false);return}if(hot){load(r);r.v===3&&r.part===2?enter():brief();return}intro()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S||{});if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body></html>
